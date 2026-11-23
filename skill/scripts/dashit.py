@@ -7,6 +7,9 @@ CLI:
   dashit.py scan <csv>              print a column profile (types, cardinality)
   dashit.py build [dir]             manifest -> build/index.html (+ report)
   dashit.py build --sketch <file>   render with a draft block sketched in
+  dashit.py serve [dir] [--port N]  live mode: state bindings + actions over
+                                    localhost (see actions.json - commands
+                                    never live in the HTML)
 
 Philosophy (see docs/skill-vision.md): the agent DECLARES blocks (JSON),
 the engine RENDERS quality. Structural errors fail the build; design rules
@@ -19,7 +22,10 @@ import math
 import os
 import random
 import re
+import subprocess
 import sys
+import threading
+import webbrowser
 import zlib
 from string import Template
 
@@ -843,9 +849,351 @@ table.pivot td{text-align:right}
  font-size:11px;padding:1px 8px;font-family:var(--font-num)}
 .sketch .kpi-value,.sketch .block-title,.sketch .tick,.sketch .bar-label{
  font-family:'Segoe Print','Bradley Hand',cursive}
+.block-actions .action-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.action-btn{appearance:none;-webkit-appearance:none;border:1px solid var(--border);
+ background:var(--surface);color:var(--text);font:inherit;font-size:13.5px;
+ padding:8px 14px;border-radius:6px;cursor:pointer}
+.action-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.action-btn:disabled{opacity:.45;cursor:not-allowed}
+.action-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.action-btn.primary:hover:not(:disabled){color:var(--bg);filter:brightness(1.08)}
+.action-btn.quiet{border-color:transparent;background:transparent;color:var(--muted);
+ text-decoration:underline;padding-left:4px;padding-right:4px}
+.action-btn.danger{border-color:var(--neg);color:var(--neg)}
+.state-bind{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+#dashit-toast{position:fixed;right:18px;bottom:18px;max-width:420px;
+ background:var(--surface);border:1px solid var(--border);border-radius:8px;
+ padding:12px 14px;font-size:13px;color:var(--text);box-shadow:0 6px 24px rgba(0,0,0,.14);
+ display:none;z-index:99}
+#dashit-toast .t-out{font-family:var(--font-num);font-variant-numeric:tabular-nums;
+ color:var(--muted);margin-top:6px;white-space:pre-wrap;max-height:120px;overflow:auto}
+.serve-hint{position:fixed;left:18px;bottom:18px;background:var(--surface);
+ border:1px dashed var(--border);border-radius:8px;padding:10px 14px;font-size:12px;
+ color:var(--muted);z-index:98}
 @media (max-width:900px){.grid{grid-template-columns:repeat(6,1fr)}.block{grid-column:span 6}}
 """)
     return css.substitute(**{**theme, "pad": pad, "fs": fs})
+
+
+# --------------------------------------------------------------------------
+# Actions & live state (v0.2) — see docs/ACTIONS-DESIGN.md
+#
+# Security model: commands live ONLY in the project's actions.json (the trust
+# boundary, same trust level as typing them into a terminal). The rendered
+# HTML references actions by id alone; the local server executes only
+# registered actions, binds to 127.0.0.1, and never renders a shell string.
+# --------------------------------------------------------------------------
+
+STATE_RE = re.compile(r"\{\{state:([a-zA-Z0-9_.\- ]+?)\}\}")
+
+ACTION_TYPES = ("open", "run", "state_set", "state_cycle")
+
+
+def state_path(project_dir):
+    return os.path.join(project_dir, "state.json")
+
+
+def load_state(project_dir):
+    p = state_path(project_dir)
+    if os.path.exists(p):
+        try:
+            with open(p, encoding="utf-8-sig") as f:
+                data = json.load(f)
+            return data if isinstance(data, dict) else {}
+        except (ValueError, OSError):
+            return {}
+    return {}
+
+
+def save_state(project_dir, state):
+    with open(state_path(project_dir), "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def state_get(state, dotted):
+    cur = state
+    for part in dotted.split("."):
+        if not isinstance(cur, dict) or part not in cur:
+            return None
+        cur = cur[part]
+    return cur
+
+
+def state_set(state, dotted, value):
+    parts = dotted.split(".")
+    cur = state
+    for part in parts[:-1]:
+        if not isinstance(cur.get(part), dict):
+            cur[part] = {}
+        cur = cur[part]
+    cur[parts[-1]] = value
+
+
+def load_actions(project_dir):
+    """Read + validate actions.json. Returns {id: action} or {} if absent."""
+    p = os.path.join(project_dir, "actions.json")
+    if not os.path.exists(p):
+        return {}
+    try:
+        with open(p, encoding="utf-8-sig") as f:
+            raw = json.load(f)
+    except ValueError as e:
+        raise BuildError("actions.json is not valid JSON: %s" % e)
+    out = {}
+    for a in raw.get("actions", []):
+        aid = a.get("id")
+        t = a.get("type")
+        if not aid or not isinstance(aid, str):
+            raise BuildError("actions.json: entry without 'id'")
+        if aid in out:
+            raise BuildError("actions.json: duplicate id '%s'" % aid)
+        if t not in ACTION_TYPES:
+            raise BuildError("actions.json: '%s' has unknown type '%s' "
+                             "(expected one of %s)" % (aid, t, ", ".join(ACTION_TYPES)))
+        if t == "open" and not a.get("target"):
+            raise BuildError("actions.json: open action '%s' needs 'target'" % aid)
+        if t == "run":
+            cmd = a.get("command")
+            if (not isinstance(cmd, list) or not cmd
+                    or not all(isinstance(x, str) for x in cmd)):
+                raise BuildError("actions.json: run action '%s' needs 'command' "
+                                 "as a list of strings (argv, no shell)" % aid)
+            a.setdefault("confirm", True)
+            a.setdefault("timeout", 30)
+        if t == "state_set" and ("key" not in a or "value" not in a):
+            raise BuildError("actions.json: state_set '%s' needs 'key' and 'value'" % aid)
+        if t == "state_cycle":
+            vals = a.get("values")
+            if "key" not in a or not isinstance(vals, list) or not vals:
+                raise BuildError("actions.json: state_cycle '%s' needs 'key' and "
+                                 "non-empty 'values'" % aid)
+        out[aid] = a
+    return out
+
+
+def apply_state_bindings(html, state):
+    """Replace {{state:a.b}} with a live-bound span carrying the current
+    value as offline fallback. Returns (html, [bound_paths])."""
+    paths = []
+
+    def _sub(m):
+        path = m.group(1).strip()
+        paths.append(path)
+        cur = state_get(state, path)
+        shown = "—" if cur is None else str(cur)
+        return '<span class="state-bind" data-state="%s">%s</span>' % (
+            escape(path), escape(shown))
+
+    return STATE_RE.sub(_sub, html), paths
+
+
+def render_actions(b, actions, warn):
+    btns = []
+    for btn in b.get("buttons", []):
+        aid = str(btn.get("action", ""))
+        label = btn.get("label", aid)
+        style = btn.get("style", "")
+        cls = "action-btn"
+        if style in ("primary", "quiet", "danger"):
+            cls += " " + style
+        if aid not in actions:
+            warn(b["_id"], "action '%s' is not registered in actions.json - "
+                 "button renders disabled" % aid)
+            btns.append('<button type="button" class="%s" data-action="%s" disabled '
+                        'title="action not registered in actions.json">%s</button>'
+                        % (cls, escape(aid), escape(label)))
+            continue
+        conf = ' data-confirm="1"' if actions[aid].get("confirm") else ""
+        btns.append('<button type="button" class="%s" data-action="%s"%s>%s</button>'
+                    % (cls, escape(aid), conf, escape(label)))
+    return ('<section class="block block-actions"><h3 class="block-title">%s</h3>'
+            '<div class="action-row">%s</div></section>'
+            % (escape(b.get("title", "Actions")), "".join(btns)))
+
+
+CLIENT_JS = """<script>
+(function(){
+"use strict";
+var offline=false;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function dig(o,p){var c=o;var ks=p.split('.');for(var i=0;i<ks.length;i++){if(c===null||typeof c!=='object'){return undefined;}c=c[ks[i]];}return c;}
+function fill(){
+  fetch('/api/state').then(function(r){return r.json();}).then(function(s){
+    var els=document.querySelectorAll('[data-state]');
+    for(var i=0;i<els.length;i++){var v=dig(s,els[i].getAttribute('data-state'));
+      if(v!==undefined&&v!==null){els[i].textContent=v;}}
+  }).catch(function(){offline=true;disableAll('interactive mode: run  python dashit.py serve  and reload');});
+}
+function disableAll(msg){
+  var bs=document.querySelectorAll('[data-action]');
+  for(var i=0;i<bs.length;i++){bs[i].disabled=true;}
+  var h=document.createElement('div');h.className='serve-hint';h.textContent=msg;
+  document.body.appendChild(h);
+}
+function toast(inner){
+  var t=document.getElementById('dashit-toast');
+  if(!t){t=document.createElement('div');t.id='dashit-toast';document.body.appendChild(t);}
+  t.innerHTML=inner;t.style.display='block';
+  clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},4000);
+}
+document.addEventListener('click',function(e){
+  var el=e.target;
+  while(el&&el!==document.body&&!el.getAttribute){el=el.parentNode;}
+  var b=(el&&el.getAttribute&&el.getAttribute('data-action'))?el:null;
+  if(!b||b.disabled){return;}
+  e.preventDefault();
+  if(b.hasAttribute('data-confirm')&&!window.confirm('Run: '+b.textContent.trim()+'?')){return;}
+  b.disabled=true;
+  fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({action:b.getAttribute('data-action')})})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      var tail=(j.stdout_tail||'')+(j.stderr_tail||'');
+      toast('<strong>'+esc(b.textContent.trim())+'</strong> — '+
+        (j.ok?'done':'exit '+j.exit)+
+        (tail?'<div class="t-out">'+esc(tail.slice(-600))+'</div>':''));
+    })
+    .catch(function(){toast('no server — run: python dashit.py serve');})
+    .then(function(){if(!offline){b.disabled=false;}fill();});
+});
+fill();
+})();
+</script>"""
+
+
+def _run_action(a, project_dir, state, lock):
+    """Execute one registered action. Returns a JSON-serializable result."""
+    t = a["type"]
+    if t == "state_set":
+        with lock:
+            state_set(state, a["key"], a["value"])
+            save_state(project_dir, state)
+        return {"ok": True, "kind": "state"}
+    if t == "state_cycle":
+        with lock:
+            cur = state_get(state, a["key"])
+            vals = a["values"]
+            nxt = vals[0]
+            if cur in vals:
+                nxt = vals[(vals.index(cur) + 1) % len(vals)]
+            state_set(state, a["key"], nxt)
+            save_state(project_dir, state)
+        return {"ok": True, "kind": "state", "value": nxt}
+    if t == "open":
+        target = a["target"]
+        if re.match(r"^https?://", target):
+            webbrowser.open(target)
+        else:
+            path = os.path.normpath(os.path.join(project_dir, target))
+            if not os.path.exists(path):
+                return {"ok": False, "kind": "open", "error": "not found: %s" % target}
+            if os.name == "nt":
+                os.startfile(path)  # noqa: S606 - registered handler, user-owned file
+            else:
+                subprocess.run(["xdg-open", path], check=False, timeout=10)
+        return {"ok": True, "kind": "open"}
+    # run
+    try:
+        proc = subprocess.run(a["command"], cwd=project_dir, capture_output=True,
+                              text=True, timeout=a.get("timeout", 30))
+        out = proc.stdout or ""
+        err = proc.stderr or ""
+        return {"ok": proc.returncode == 0, "kind": "run", "exit": proc.returncode,
+                "stdout_tail": out[-2000:], "stderr_tail": err[-2000:]}
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "kind": "run", "error": "timeout after %ss" % a.get("timeout", 30)}
+    except OSError as e:
+        return {"ok": False, "kind": "run", "error": str(e)}
+
+
+def serve(project_dir, port=8765, build_first=True):
+    """Live mode: serve build/index.html + a localhost-only JSON API."""
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    if build_first:
+        build(project_dir)
+    actions = load_actions(project_dir)
+    state = load_state(project_dir)
+    lock = threading.Lock()
+
+    class Handler(BaseHTTPRequestHandler):
+        def _json(self, code, payload):
+            body = json.dumps(payload).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _body(self):
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                obj = json.loads(raw.decode("utf-8"))
+                return obj if isinstance(obj, dict) else None
+            except ValueError:
+                return None
+
+        def do_GET(self):
+            path = self.path.split("?", 1)[0]
+            if path == "/":
+                try:
+                    with open(os.path.join(project_dir, "build", "index.html"), "rb") as f:
+                        body = f.read()
+                except OSError:
+                    self._json(404, {"error": "no build - run dashit.py build"})
+                    return
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            elif path == "/api/state":
+                with lock:
+                    snap = json.loads(json.dumps(state))
+                self._json(200, snap)
+            elif path == "/api/actions":
+                self._json(200, [{"id": k, "type": v["type"],
+                                  "confirm": bool(v.get("confirm"))}
+                                 for k, v in actions.items()])
+            else:
+                self._json(404, {"error": "not found"})
+
+        def do_POST(self):
+            nonlocal state
+            path = self.path.split("?", 1)[0]
+            if path == "/api/run":
+                obj = self._body()
+                a = actions.get((obj or {}).get("action", ""))
+                if not a:
+                    self._json(404, {"error": "unknown action"})
+                    return
+                self._json(200, _run_action(a, project_dir, state, lock))
+            elif path == "/api/state":
+                obj = self._body()
+                if not obj:
+                    self._json(400, {"error": "bad json"})
+                    return
+                with lock:
+                    for k, v in obj.items():
+                        state_set(state, k, v)
+                    save_state(project_dir, state)
+                self._json(200, {"ok": True})
+            else:
+                self._json(404, {"error": "not found"})
+
+        def log_message(self, fmt, *args):
+            sys.stderr.write("[dashit-serve] %s - %s\n"
+                             % (self.address_string(), fmt % args))
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    url = "http://127.0.0.1:%d/" % port
+    print("dashit live mode: %s  (Ctrl+C to stop)" % url)
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        print("\nstopped.")
 
 
 # --------------------------------------------------------------------------
@@ -946,6 +1294,9 @@ def build(project_dir, sketch_file=None):
             raise BuildError("data file missing: %s" % d["file"])
         datasets[d["id"]] = load_csv(path)[1]
 
+    actions_reg = load_actions(project_dir)
+    state = load_state(project_dir)
+
     warnings = []
 
     def warn(bid, msg):
@@ -992,6 +1343,8 @@ def build(project_dir, sketch_file=None):
             html = render_markdown(b, warn)
         elif t == "custom":
             html = render_custom(b, theme, warn)
+        elif t == "actions":
+            html = render_actions(b, actions_reg, warn)
         elif t == "footer":
             html = render_footer(manifest, theme)
         else:
@@ -1011,14 +1364,17 @@ def build(project_dir, sketch_file=None):
 
     slop_checks(blocks, warnings)
     grid = "".join('<div style="grid-column:span %d">%s</div>' % (s, h) for s, h in sections)
+    grid, bound_paths = apply_state_bindings(grid, state)
+    live = bool(bound_paths) or "data-action=" in grid
     css = theme_css(theme, manifest.get("grid", {}).get("density", "comfortable"))
     extra = "\n".join(user_css)
     page = ("<!doctype html><html><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             "<title>%s</title><style>%s</style>%s</head><body><div class=\"wrap\">"
-            "<div class=\"grid\">%s</div></div></body></html>"
+            "<div class=\"grid\">%s</div></div>%s</body></html>"
             % (escape(manifest.get("name", "Dashboard")), css,
-               ("<style>/* user block css */\n%s</style>" % extra) if extra else "", grid))
+               ("<style>/* user block css */\n%s</style>" % extra) if extra else "",
+               grid, CLIENT_JS if live else ""))
 
     outdir = os.path.join(project_dir, "build")
     os.makedirs(outdir, exist_ok=True)
@@ -1082,6 +1438,10 @@ def init(name, target):
             f.write(body)
     with open(os.path.join(d, "data", "SOURCE.md"), "w", encoding="utf-8") as f:
         f.write("# Data source\\n\\n- Dataset:\\n- License:\\n- URL:\\n- Downloaded:\\n")
+    with open(os.path.join(d, "actions.json"), "w", encoding="utf-8") as f:
+        f.write('{\n  "actions": []\n}\n')
+    with open(os.path.join(d, ".gitignore"), "w", encoding="utf-8") as f:
+        f.write("state.json\n")
     print("scaffold created: %s (next: put CSV at data/main.csv, then scan it)" % d)
 
 
@@ -1111,6 +1471,11 @@ def main():
     pb = sub.add_parser("build")
     pb.add_argument("dir", nargs="?", default=".")
     pb.add_argument("--sketch")
+    pv = sub.add_parser("serve")
+    pv.add_argument("dir", nargs="?", default=".")
+    pv.add_argument("--port", type=int, default=8765)
+    pv.add_argument("--no-build", action="store_true",
+                    help="serve the existing build without rebuilding")
     a = p.parse_args()
     try:
         if a.cmd == "init":
@@ -1119,6 +1484,8 @@ def main():
             scan(a.csv)
         elif a.cmd == "build":
             build(a.dir, a.sketch)
+        elif a.cmd == "serve":
+            serve(a.dir, a.port, build_first=not a.no_build)
     except BuildError as e:
         print("BUILD ERROR: %s" % e, file=sys.stderr)
         sys.exit(1)

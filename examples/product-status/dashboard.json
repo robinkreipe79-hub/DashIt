@@ -1,0 +1,22 @@
+{
+  "name": "Produktstatus",
+  "subtitle": "Live-Steuerung — Demo für Actions & State-Bindings",
+  "story": "Der Produktstatus des Sensor-Programms soll im Team-Überblick ohne Werkzeug gepflegt werden. Zielgruppe ist das Produktteam am Monitor. Der Überblick unterstützt die Entscheidung, ob das Programm läuft oder blockiert ist.",
+  "grid": { "columns": 12, "gap": 16, "density": "comfortable" },
+  "theme": "light",
+  "locale": "de",
+  "data": [
+    { "id": "main", "file": "data/products.csv", "format": "csv",
+      "source_note": "Synthetische Demo-Daten" }
+  ],
+  "blocks": [
+    { "file": "blocks/01-header.json", "span": 12 },
+    { "file": "blocks/02-kpi-units.json", "span": 4 },
+    { "file": "blocks/03-kpi-revenue.json", "span": 4 },
+    { "file": "blocks/04-kpi-orders.json", "span": 4 },
+    { "file": "blocks/05-table-products.json", "span": 7 },
+    { "file": "blocks/06-actions.json", "span": 5 },
+    { "file": "blocks/07-markdown-insight.json", "span": 12 },
+    { "file": "blocks/08-footer.json", "span": 12 }
+  ]
+}

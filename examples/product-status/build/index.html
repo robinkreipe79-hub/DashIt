@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Produktstatus</title><style>
+:root{--bg:#ffffff;--surface:#f7f7f8;--border:#e4e4e7;--text:#18181b;
+--muted:#71717a;--accent:#2563eb;--pos:#0f766e;--neg:#dc2626;--grid:#ececee;
+--font:-apple-system, 'Segoe UI', system-ui, sans-serif;--font-num:-apple-system, 'Segoe UI', system-ui, sans-serif;--pad:20px;--fs:15px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);
+ font-size:var(--fs);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:32px 28px 20px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.block{grid-column:span 6;border:1px solid var(--border);border-radius:8px;
+ background:var(--bg);padding:var(--pad)}
+.block-header,.block-footer{grid-column:span 12;border:none;background:transparent;padding:0}
+.block-title{font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:10px;
+ text-transform:uppercase;letter-spacing:.07em}
+h1{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.header-text{display:inline-block;vertical-align:middle}
+.sub{color:var(--muted);margin-top:4px;font-size:14px}
+.header-meta{float:right;color:var(--muted);font-size:13px;margin-top:6px}
+.hero-img{max-height:72px;margin-right:18px;vertical-align:middle;border-radius:6px}
+.kpi-label{font-size:13px;color:var(--muted)}
+.kpi-value{font-size:34px;font-weight:700;font-family:var(--font-num);
+ font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:6px 0 2px}
+.kpi-delta{font-size:13px;font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.kpi-delta.pos{color:var(--pos)}.kpi-delta.neg{color:var(--neg)}
+.kpi-note{font-size:11.5px;color:var(--muted);margin-top:2px;
+ text-wrap:balance}
+.spark{width:100%;max-width:150px;height:34px;display:block;margin-top:8px}
+.kpi-target{margin-top:8px}
+.kpi-target-bar{height:4px;background:var(--grid);border-radius:2px;overflow:hidden}
+.kpi-target-fill{height:100%;background:var(--accent)}
+.th-label{font-weight:600;fill:var(--muted)}
+.heat-legend{display:flex;align-items:center;gap:6px;margin-top:8px}
+.heat-cell{width:22px;height:10px;border-radius:2px;display:inline-block;
+ border:1px solid var(--border)}
+.header-status{margin-top:10px;font-size:12px;color:var(--muted);
+ letter-spacing:.02em}
+.chart{width:100%;height:auto;display:block}
+.gridline{stroke:var(--grid);stroke-width:1}
+.gridline-v{stroke:var(--grid);stroke-width:1}
+.tick{font-size:11px;fill:var(--muted);font-family:var(--font-num);
+ font-variant-numeric:tabular-nums}
+.bar-label{font-family:var(--font)}
+.bar-value{font-weight:600;fill:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:12px;color:var(--muted);font-weight:600;text-align:left;
+ border-bottom:1px solid var(--border);padding:7px 10px 7px 0}
+td{border-bottom:1px solid var(--grid);padding:7px 10px 7px 0}
+td.num,th.num{text-align:right;font-family:var(--font-num);
+ font-variant-numeric:tabular-nums}
+td.total{font-weight:700}
+table.pivot td{text-align:right}
+.block-image img{width:100%;border-radius:6px;display:block}
+.img-caption{font-size:12px;color:var(--muted);margin-top:8px}
+.block-markdown p{margin:10px 0;max-width:68ch;line-height:1.65}
+.block-custom{overflow:auto}
+.block-footer{display:flex;justify-content:space-between;gap:12px;
+ color:var(--muted);font-size:12px;border-top:1px solid var(--border);
+ padding-top:12px;margin-top:8px}
+.block-footer a{color:var(--muted)}
+.block.sketch{border:2px dashed var(--accent);border-radius:6px;position:relative;
+ transform:rotate(-.3deg)}
+.sketch-badge{position:absolute;top:-11px;left:12px;background:var(--bg);
+ color:var(--accent);border:1px dashed var(--accent);border-radius:4px;
+ font-size:11px;padding:1px 8px;font-family:var(--font-num)}
+.sketch .kpi-value,.sketch .block-title,.sketch .tick,.sketch .bar-label{
+ font-family:'Segoe Print','Bradley Hand',cursive}
+.block-actions .action-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.action-btn{appearance:none;-webkit-appearance:none;border:1px solid var(--border);
+ background:var(--surface);color:var(--text);font:inherit;font-size:13.5px;
+ padding:8px 14px;border-radius:6px;cursor:pointer}
+.action-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.action-btn:disabled{opacity:.45;cursor:not-allowed}
+.action-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.action-btn.primary:hover:not(:disabled){color:var(--bg);filter:brightness(1.08)}
+.action-btn.quiet{border-color:transparent;background:transparent;color:var(--muted);
+ text-decoration:underline;padding-left:4px;padding-right:4px}
+.action-btn.danger{border-color:var(--neg);color:var(--neg)}
+.state-bind{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+#dashit-toast{position:fixed;right:18px;bottom:18px;max-width:420px;
+ background:var(--surface);border:1px solid var(--border);border-radius:8px;
+ padding:12px 14px;font-size:13px;color:var(--text);box-shadow:0 6px 24px rgba(0,0,0,.14);
+ display:none;z-index:99}
+#dashit-toast .t-out{font-family:var(--font-num);font-variant-numeric:tabular-nums;
+ color:var(--muted);margin-top:6px;white-space:pre-wrap;max-height:120px;overflow:auto}
+.serve-hint{position:fixed;left:18px;bottom:18px;background:var(--surface);
+ border:1px dashed var(--border);border-radius:8px;padding:10px 14px;font-size:12px;
+ color:var(--muted);z-index:98}
+@media (max-width:900px){.grid{grid-template-columns:repeat(6,1fr)}.block{grid-column:span 6}}
+</style></head><body><div class="wrap"><div class="grid"><div style="grid-column:span 12"><section class="block block-header"><div class="header-text"><h1>Sensor-Programm — Status</h1><p class="sub">12 Bestellungen · 3 Produkte · Status live steuerbar</p></div><div class="header-meta">Stand: <span class="state-bind" data-state="product.status">Geplant</span> · Priorität <span class="state-bind" data-state="product.priority">Normal</span></div></section></div><div style="grid-column:span 4"><section class="block block-kpi"><div class="kpi-label">Einheiten</div><div class="kpi-value">3.920</div><div class="kpi-note">Status: <span class="state-bind" data-state="product.status">Geplant</span> · Ziel 5.000 Stück</div></section></div><div style="grid-column:span 4"><section class="block block-kpi"><div class="kpi-label">Umsatz</div><div class="kpi-value">€234K</div><div class="kpi-note">netto, alle Bestellungen</div></section></div><div style="grid-column:span 4"><section class="block block-kpi"><div class="kpi-label">Bestellungen</div><div class="kpi-value">12</div><div class="kpi-note">einzigartige order_ids</div></section></div><div style="grid-column:span 7"><section class="block block-table"><h3 class="block-title">Einheiten je Produkt</h3><table><thead><tr><th>Label</th><th class="num">Value</th></tr></thead><tbody><tr><td>Hub-H10</td><td class="num">1.690</td></tr><tr><td>Sensor-S1</td><td class="num">1.210</td></tr><tr><td>Gateway-G3</td><td class="num">660</td></tr><tr><td>Sensor-X2</td><td class="num">360</td></tr></tbody></table></section></div><div style="grid-column:span 5"><section class="block block-actions"><h3 class="block-title">Steuerung</h3><div class="action-row"><button type="button" class="action-btn primary" data-action="cycle-status">Status weiterschalten</button><button type="button" class="action-btn" data-action="set-priority-high">Priorität: Hoch</button><button type="button" class="action-btn" data-action="run-report" data-confirm="1">Report erstellen</button><button type="button" class="action-btn quiet" data-action="open-specs">Specs öffnen</button></div></section></div><div style="grid-column:span 12"><section class="block block-markdown"><p></p></section></div><div style="grid-column:span 12"><footer class="block block-footer"><span>Daten: Synthetische Demo-Daten</span><span>Stand: 2026-11-23</span><span>built with DashIt</span></footer></div></div></div><script>
+(function(){
+"use strict";
+var offline=false;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function dig(o,p){var c=o;var ks=p.split('.');for(var i=0;i<ks.length;i++){if(c===null||typeof c!=='object'){return undefined;}c=c[ks[i]];}return c;}
+function fill(){
+  fetch('/api/state').then(function(r){return r.json();}).then(function(s){
+    var els=document.querySelectorAll('[data-state]');
+    for(var i=0;i<els.length;i++){var v=dig(s,els[i].getAttribute('data-state'));
+      if(v!==undefined&&v!==null){els[i].textContent=v;}}
+  }).catch(function(){offline=true;disableAll('interactive mode: run  python dashit.py serve  and reload');});
+}
+function disableAll(msg){
+  var bs=document.querySelectorAll('[data-action]');
+  for(var i=0;i<bs.length;i++){bs[i].disabled=true;}
+  var h=document.createElement('div');h.className='serve-hint';h.textContent=msg;
+  document.body.appendChild(h);
+}
+function toast(inner){
+  var t=document.getElementById('dashit-toast');
+  if(!t){t=document.createElement('div');t.id='dashit-toast';document.body.appendChild(t);}
+  t.innerHTML=inner;t.style.display='block';
+  clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},4000);
+}
+document.addEventListener('click',function(e){
+  var el=e.target;
+  while(el&&el!==document.body&&!el.getAttribute){el=el.parentNode;}
+  var b=(el&&el.getAttribute&&el.getAttribute('data-action'))?el:null;
+  if(!b||b.disabled){return;}
+  e.preventDefault();
+  if(b.hasAttribute('data-confirm')&&!window.confirm('Run: '+b.textContent.trim()+'?')){return;}
+  b.disabled=true;
+  fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({action:b.getAttribute('data-action')})})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      var tail=(j.stdout_tail||'')+(j.stderr_tail||'');
+      toast('<strong>'+esc(b.textContent.trim())+'</strong> — '+
+        (j.ok?'done':'exit '+j.exit)+
+        (tail?'<div class="t-out">'+esc(tail.slice(-600))+'</div>':''));
+    })
+    .catch(function(){toast('no server — run: python dashit.py serve');})
+    .then(function(){if(!offline){b.disabled=false;}fill();});
+});
+fill();
+})();
+</script></body></html>

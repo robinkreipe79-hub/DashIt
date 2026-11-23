@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.0 — 2026-11-23
+
+Live mode: dashboards can execute functions and hold state.
+
+- `dashit.py serve` — localhost-only server (127.0.0.1) for the build +
+  JSON API (`/api/state`, `/api/actions`, `/api/run`)
+- New block type `actions`: button row (primary/default/quiet/danger)
+- `actions.json` as the trust boundary: open (URL/app), run (argv, no
+  shell, confirm by default), state_set, state_cycle
+- `{{state:dotted.path}}` bindings in any text field; current value baked
+  in as offline fallback, live-updating when served
+- Static projects unchanged: client JS only injected when actions/bindings
+  exist
+- New example: `examples/product-status`
+
 ## 0.1.0 — 2026-11-23
 
 First public release.

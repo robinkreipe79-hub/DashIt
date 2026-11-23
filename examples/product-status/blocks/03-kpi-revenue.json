@@ -1,0 +1,7 @@
+{
+  "type": "kpi",
+  "title": "Umsatz",
+  "goal": "Wert des Programms in Euro",
+  "data": { "source": "main", "aggregate": { "column": "revenue", "fn": "sum" }, "format": "eur" },
+  "options": { "note": "netto, alle Bestellungen" }
+}

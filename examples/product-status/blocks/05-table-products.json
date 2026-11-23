@@ -1,0 +1,7 @@
+{
+  "type": "table",
+  "title": "Einheiten je Produkt",
+  "goal": "Welches Produkt trägt den Umfang",
+  "data": { "source": "main", "group_by": "product", "aggregate": { "column": "units", "fn": "sum" }, "value_format": "int" },
+  "options": { "max_rows": 5 }
+}

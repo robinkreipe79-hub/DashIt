@@ -62,6 +62,41 @@ Hardcoded hex colors / gradients / emoji icons produce report warnings.
 
 **footer** — no fields; renders data attribution + build date automatically.
 
+**actions** (live mode) — `title`, `buttons: [{action, label, style?}]`.
+`action` must be an id registered in the project's `actions.json`;
+`style`: `primary` (accent fill) · default (outlined) · `quiet` (text link) ·
+`danger` (neg). Unregistered ids render disabled and produce a build warning.
+
+## State bindings (live mode)
+
+Any text field — title, subtitle, meta, note, delta label, markdown body,
+custom HTML — accepts `{{state:dotted.path}}`. The build resolves it against
+`state.json`, bakes the current value in as offline fallback and wraps it in
+`<span class="state-bind" data-state="…">`. With `dashit.py serve` running,
+values update live after every action.
+
+## actions.json (the trust boundary)
+
+```json
+{ "actions": [
+  { "id": "open-warehouse", "type": "open", "target": "https://…" },
+  { "id": "open-report", "type": "open", "target": "reports/q4.pdf" },
+  { "id": "run-export", "type": "run", "command": ["python", "scripts/export.py"],
+    "confirm": true, "timeout": 30 },
+  { "id": "cycle-status", "type": "state_cycle", "key": "product.status",
+    "values": ["Geplant", "Läuft", "Fertig"] },
+  { "id": "set-owner", "type": "state_set", "key": "product.owner", "value": "Lena" }
+] }
+```
+
+- `open`: http(s) URL → browser tab; local path → OS default app.
+- `run`: argv list (no shell), cwd = project dir, stdout/stderr tail returned
+  as click feedback. `confirm` defaults to true for `run`.
+- `state_set` / `state_cycle`: write `state.json` via dotted paths.
+- Commands never appear in the HTML; the server (`dashit.py serve`,
+  127.0.0.1 only) executes exclusively what is registered here.
+  Authoring this file = same trust as typing the command yourself.
+
 ## Formats
 
 `eur`/`usd` compact with sign (€1.2M, $45.0K) · `int` thousands-dotted ·

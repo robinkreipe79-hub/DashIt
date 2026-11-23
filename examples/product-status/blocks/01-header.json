@@ -1,0 +1,7 @@
+{
+  "type": "header",
+  "title": "Sensor-Programm — Status",
+  "subtitle": "12 Bestellungen · 3 Produkte · Status live steuerbar",
+  "meta": "Stand: {{state:product.status}} · Priorität {{state:product.priority}}",
+  "goal": "Status und Umfang des Programms in einem Blick"
+}

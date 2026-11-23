@@ -1,0 +1,13 @@
+order_id,product,owner,units,revenue
+1001,Sensor-S1,Lena,420,21000
+1002,Sensor-S1,Lena,380,19000
+1003,Sensor-X2,Malik,150,22500
+1004,Sensor-X2,Malik,90,13500
+1005,Hub-H10,Lena,640,12800
+1006,Hub-H10,Lena,580,11600
+1007,Gateway-G3,Malik,210,27300
+1008,Gateway-G3,Malik,260,33800
+1009,Sensor-S1,Ravi,410,20500
+1010,Hub-H10,Ravi,470,9400
+1011,Gateway-G3,Lena,190,24700
+1012,Sensor-X2,Ravi,120,18000

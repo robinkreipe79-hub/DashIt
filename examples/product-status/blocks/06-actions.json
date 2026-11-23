@@ -1,0 +1,11 @@
+{
+  "type": "actions",
+  "title": "Steuerung",
+  "goal": "Status ohne Werkzeug pflegen, Report und Specs einen Klick entfernt",
+  "buttons": [
+    { "action": "cycle-status", "label": "Status weiterschalten", "style": "primary" },
+    { "action": "set-priority-high", "label": "Priorität: Hoch" },
+    { "action": "run-report", "label": "Report erstellen" },
+    { "action": "open-specs", "label": "Specs öffnen", "style": "quiet" }
+  ]
+}

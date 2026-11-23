@@ -1,0 +1,7 @@
+{
+  "type": "kpi",
+  "title": "Einheiten",
+  "goal": "Gesamtumfang des Programms als Stückzahl",
+  "data": { "source": "main", "aggregate": { "column": "units", "fn": "sum" }, "format": "int" },
+  "options": { "note": "Status: {{state:product.status}} · Ziel 5.000 Stück" }
+}

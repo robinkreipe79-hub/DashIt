@@ -1,0 +1,7 @@
+{
+  "type": "kpi",
+  "title": "Bestellungen",
+  "goal": "Anzahl der Vorgänge im Programm",
+  "data": { "source": "main", "aggregate": { "fn": "count" }, "format": "int" },
+  "options": { "note": "einzigartige order_ids" }
+}

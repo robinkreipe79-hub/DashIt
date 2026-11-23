@@ -1,0 +1,14 @@
+{
+  "actions": [
+    { "id": "cycle-status", "type": "state_cycle",
+      "key": "product.status",
+      "values": ["Geplant", "Läuft", "Fertig"] },
+    { "id": "set-priority-high", "type": "state_set",
+      "key": "product.priority", "value": "Hoch" },
+    { "id": "run-report", "type": "run",
+      "command": ["python", "scripts/report.py"],
+      "confirm": true, "timeout": 30 },
+    { "id": "open-specs", "type": "open",
+      "target": "https://example.com/specs" }
+  ]
+}

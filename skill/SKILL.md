@@ -21,8 +21,10 @@ Extending later means editing small JSON files — diffable, reviewable, restyla
    names or types.
 4. **Recommendations, not prohibitions.** The build report lists recommendations
    (span hierarchy, kpi context, overload...). Read them and act; nothing is forbidden.
-5. **Static v1.** No animations, no interactivity beyond hover, no external
-   fonts/CDNs/libraries. Everything inline in one HTML file.
+5. **Static first.** The build artifact is one self-contained HTML file — no
+   external fonts/CDNs/libraries, no animations, no interactivity beyond
+   hover. Live actions & state (`serve`, below) are a progressive enhancement
+   on top; the static file must stay fully readable without a server.
 6. **Radical reduction beats completeness.**
    If the story has ONE message: one annotated hero chart (thresholds, direct
    labels) + minimal support (6–8 blocks). Every panel must advance the story
@@ -62,6 +64,30 @@ python <this-skill>/scripts/dashit.py build my-dash --sketch draft-block.json
 The draft needs `"insert_after": "09-bar-subcat-profit"` (block id without .json)
 and renders as a hand-drawn sketch at that position. Show the user, iterate on the
 sketch, only promote it to a real block + manifest entry after approval.
+
+### Run it live (actions & state)
+
+Dashboards can execute functions — open apps/URLs, run scripts, change state on
+click (e.g. a product status). Two files, one rule:
+
+- `actions.json` (project root) registers what may run. **Commands live ONLY
+  here — never in blocks or HTML.** The HTML references actions by id; the
+  local server executes only registered actions (argv lists, no shell).
+- `state.json` (project root) holds live values. Any text field may bind with
+  `{{state:product.status}}` — the build bakes the current value in as offline
+  fallback and wraps it in a live-updating span.
+- An `actions` block renders the buttons: `{"type":"actions","title":"…",
+  "buttons":[{"action":"cycle-status","label":"Status weiterschalten",
+  "style":"primary"}]}` (styles: primary / default / quiet / danger).
+
+```bash
+python <this-skill>/scripts/dashit.py serve my-dash   # http://127.0.0.1:8765
+```
+
+`serve` binds to localhost only. Rules: `run` actions always get
+`"confirm": true`; bind state that carries the story (status, owner, target),
+not toy counters; verify the static build (buttons disabled, values shown)
+BEFORE serving — the offline page is still the artifact of record.
 
 ## Manifest (dashboard.json)
 
@@ -129,6 +155,12 @@ text: one paragraph per idea, **bold** for the takeaway, `*italic*` sparingly.
 Max ~1200 chars.
 
 **image** — `src, caption, source` (attribution required).
+
+**actions** — buttons that run registered functions (live mode only):
+`buttons: [{action: "<id from actions.json>", label, style?: primary|quiet|danger}]`.
+Renders disabled when the id is not registered (build warns). Any block's text
+fields (title, note, meta, subtitle, markdown body, custom HTML) accept
+`{{state:dotted.path}}` bindings — offline they show the last baked value.
 
 **custom** — `html`, `css`. Use `var(--…)` tokens; the build warns on hardcoded
 colors, gradients, emoji icons.

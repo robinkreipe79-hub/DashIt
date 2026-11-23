@@ -1,0 +1,2 @@
+build ok -> examples\product-status\build\index.html
+no recommendations - clean build

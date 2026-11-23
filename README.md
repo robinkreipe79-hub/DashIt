@@ -75,8 +75,9 @@ python .claude/skills/dashit/scripts/dashit.py build examples/superstore
 
 `header` · `kpi` (sparkline, target, delta) · `line` (thresholds, area) ·
 `bar` (ranked, signed) · `table` (top-N) · `pivot` (semantic heatmap) ·
-`markdown` (the insight block) · `image` · `footer` · `custom` (free HTML/CSS
-inside the block frame — must use the theme's CSS variables).
+`markdown` (the insight block) · `actions` (buttons for the live mode) ·
+`image` · `footer` · `custom` (free HTML/CSS inside the block frame — must
+use the theme's CSS variables).
 
 Spans (3–12 columns) create hierarchy; every block carries a `goal` so later
 editors (human or agent) know why it exists. Full field reference:
@@ -106,13 +107,27 @@ The design rules the engine nags you about are distilled in
 5. **Recommendations, not prohibitions.** The build advises; you decide.
 6. **Static by default.** One HTML file, zero external dependencies.
 
+## Run it live: actions & state
+
+Dashboards can also **do** things — open apps or URLs, run scripts, change
+state on click (think: product status board). The security model keeps it
+sane: commands live only in the project's `actions.json` (argv lists, no
+shell, same trust as typing them yourself), the HTML references actions by
+id, and `dashit.py serve` exposes a localhost-only API. `{{state:…}}`
+bindings bake the last known value into the static HTML, so the page stays
+fully readable offline.
+
+```bash
+python .claude/skills/dashit/scripts/dashit.py serve examples/product-status
+# -> http://127.0.0.1:8765 — click "Status weiterschalten" and watch it change
+```
+
 ## Status & roadmap
 
-**v0.1** — static dashboards, 4 themes, 13 paradigms, sketch mode.
+**v0.2** — static dashboards + live mode (actions & state), 4 themes,
+13 paradigms, sketch mode.
 
-Planned: action-capable dashboards (buttons that run scripts, open apps or
-change state — served by a small local companion), more block types (maps),
-theme extensions.
+Planned: more block types (maps), theme extensions.
 
 ## License
 
