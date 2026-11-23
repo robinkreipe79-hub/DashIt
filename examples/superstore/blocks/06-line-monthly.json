@@ -1,0 +1,11 @@
+{
+  "type": "line",
+  "title": "Umsatz je Monat",
+  "goal": "Saisonalität und Wachstum über vier Jahre zeigen",
+  "data": {
+    "source": "store",
+    "group_by": { "column": "order_date", "granularity": "month" },
+    "aggregate": { "column": "sales", "fn": "sum" }
+  },
+  "options": { "area": true, "y_format": "eur", "height": 280 }
+}

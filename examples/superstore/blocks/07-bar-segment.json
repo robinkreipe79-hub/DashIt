@@ -1,0 +1,11 @@
+{
+  "type": "bar",
+  "title": "Umsatz je Kundensegment",
+  "goal": "wer trägt das Geschäft: Consumer, Corporate oder Home Office",
+  "data": {
+    "source": "store",
+    "group_by": "segment",
+    "aggregate": { "column": "sales", "fn": "sum" }
+  },
+  "options": { "sort": true, "value_format": "eur", "height": 280 }
+}

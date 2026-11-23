@@ -1,0 +1,801 @@
+order_id,order_date,ship_mode,customer_id,segment,country,region,category,sub_category,product_id,sales,quantity,discount,profit,margin
+TS-00001,2017-08-02,Standard,C152,Home Office,Australia,West,Furniture,Bookcases,P0017,602.84,3,0,7.9,0.0131
+TS-00002,2014-03-03,First,C167,Consumer,Australia,EMEA,Furniture,Chairs,P0113,1452.8,9,0,-50.17,-0.0345
+TS-00003,2016-07-08,Second,C027,Consumer,USA,East,Technology,Machines,P0195,1681.57,6,0,622.59,0.3702
+TS-00004,2014-07-18,First,C032,Home Office,Australia,West,Office Supplies,Storage,P0041,1940.97,12,0.2,279.57,0.144
+TS-00005,2017-02-04,Standard,C219,Corporate,UK,EMEA,Office Supplies,Labels,P0052,477.65,2,0,83.32,0.1744
+TS-00006,2016-02-18,First,C069,Home Office,USA,West,Office Supplies,Appliances,P0312,407.12,6,0,59.82,0.1469
+TS-00007,2017-07-24,Standard,C059,Consumer,Germany,South,Furniture,Chairs,P0162,923.1,11,0,19.92,0.0216
+TS-00008,2016-04-01,First,C128,Consumer,Australia,EMEA,Office Supplies,Binders,P0330,2105.75,6,0,277.56,0.1318
+TS-00009,2016-07-28,Standard,C036,Consumer,Brazil,East,Furniture,Tables,P0047,1793.07,9,0.5,-1021.27,-0.5696
+TS-00010,2014-04-07,Second,C098,Home Office,Brazil,East,Furniture,Chairs,P0271,1905.15,7,0,56.71,0.0298
+TS-00011,2015-05-30,Second,C112,Home Office,France,APAC,Technology,Phones,P0233,292.63,9,0,89.34,0.3053
+TS-00012,2014-01-07,First,C130,Home Office,UK,East,Technology,Machines,P0079,1228.28,2,0,312.86,0.2547
+TS-00013,2016-02-05,Second,C062,Home Office,Germany,West,Furniture,Bookcases,P0124,1182.88,2,0.1,45.29,0.0383
+TS-00014,2017-03-07,Standard,C169,Home Office,Brazil,South,Furniture,Bookcases,P0282,1962.14,9,0,-10.13,-0.0052
+TS-00015,2014-12-05,First,C167,Home Office,Japan,South,Office Supplies,Labels,P0225,2315.18,9,0,482.39,0.2084
+TS-00016,2016-11-25,First,C057,Consumer,Germany,East,Office Supplies,Binders,P0037,172.38,1,0,29.46,0.1709
+TS-00017,2017-12-20,Second,C055,Consumer,France,Central,Technology,Phones,P0371,2174.9,6,0,564.96,0.2598
+TS-00018,2017-03-15,Standard,C169,Consumer,Australia,South,Technology,Copiers,P0182,1941.84,4,0,575.58,0.2964
+TS-00019,2016-05-17,Standard,C064,Home Office,UK,Central,Office Supplies,Appliances,P0098,1622.61,11,0,478.55,0.2949
+TS-00020,2017-01-03,Second,C207,Corporate,USA,East,Office Supplies,Paper,P0026,682.94,4,0,170.73,0.25
+TS-00021,2017-08-28,Standard,C043,Consumer,Australia,East,Technology,Phones,P0002,415.82,8,0.2,54.65,0.1314
+TS-00022,2016-03-10,Standard,C049,Corporate,India,South,Office Supplies,Appliances,P0112,1677.89,12,0.2,149.86,0.0893
+TS-00023,2014-04-30,Standard,C015,Home Office,USA,West,Technology,Phones,P0096,156.05,10,0.2,3.46,0.0222
+TS-00024,2014-05-21,First,C153,Home Office,Germany,East,Technology,Phones,P0318,980.99,10,0,292.58,0.2982
+TS-00025,2014-06-17,Second,C102,Home Office,France,EMEA,Office Supplies,Labels,P0344,772.96,5,0,153.83,0.199
+TS-00026,2017-08-14,Standard,C138,Corporate,UK,Central,Office Supplies,Appliances,P0260,42.17,10,0,7.67,0.1819
+TS-00027,2015-06-28,First,C136,Consumer,Germany,East,Furniture,Tables,P0342,899.47,3,0.4,-569.16,-0.6328
+TS-00028,2017-02-09,Second,C073,Consumer,UK,West,Office Supplies,Binders,P0368,294.72,2,0,36.75,0.1247
+TS-00029,2015-12-04,Second,C198,Home Office,France,South,Furniture,Tables,P0327,617.67,1,0.5,-372.34,-0.6028
+TS-00030,2015-06-21,Standard,C227,Home Office,France,APAC,Furniture,Furnishings,P0280,1037.89,1,0,48.59,0.0468
+TS-00031,2014-03-15,Standard,C231,Home Office,Japan,East,Office Supplies,Labels,P0108,1042.89,1,0,149.44,0.1433
+TS-00032,2017-10-28,Standard,C222,Corporate,France,EMEA,Furniture,Bookcases,P0091,2124.24,7,0,313.1,0.1474
+TS-00033,2016-04-24,Standard,C098,Home Office,Germany,West,Furniture,Chairs,P0241,1882.08,7,0,95.47,0.0507
+TS-00034,2015-04-01,Standard,C169,Corporate,UK,West,Furniture,Furnishings,P0205,1972.88,4,0,290.99,0.1475
+TS-00035,2015-11-04,Second,C046,Corporate,India,West,Office Supplies,Binders,P0020,1546.73,7,0.1,236.61,0.153
+TS-00036,2014-08-11,Second,C231,Corporate,UK,APAC,Technology,Copiers,P0131,1891.7,7,0,550.06,0.2908
+TS-00037,2014-04-01,First,C236,Consumer,Japan,EMEA,Technology,Copiers,P0320,2222.87,9,0,639.02,0.2875
+TS-00038,2015-10-05,Second,C104,Home Office,India,West,Technology,Phones,P0284,1226.95,11,0.15,220.05,0.1793
+TS-00039,2014-09-18,Second,C074,Home Office,UK,South,Furniture,Furnishings,P0221,1632.02,3,0,-30.51,-0.0187
+TS-00040,2017-04-02,First,C044,Corporate,USA,South,Technology,Machines,P0146,1072.34,4,0.2,185.2,0.1727
+TS-00041,2016-11-21,Second,C157,Consumer,USA,East,Technology,Machines,P0234,1621.25,4,0,501.37,0.3092
+TS-00042,2016-04-28,Standard,C168,Home Office,Germany,APAC,Technology,Accessories,P0385,933.87,7,0,291.64,0.3123
+TS-00043,2014-08-07,Standard,C206,Consumer,Brazil,APAC,Office Supplies,Paper,P0342,1252.74,1,0,303.28,0.2421
+TS-00044,2016-12-23,First,C115,Corporate,France,EMEA,Technology,Machines,P0381,1959.72,9,0.15,298.65,0.1524
+TS-00045,2016-08-30,Standard,C183,Consumer,India,APAC,Office Supplies,Storage,P0121,680.0,9,0.2,8.15,0.012
+TS-00046,2015-07-11,First,C040,Home Office,UK,Central,Office Supplies,Storage,P0033,349.33,4,0.15,19.69,0.0564
+TS-00047,2016-04-29,First,C006,Home Office,Australia,South,Office Supplies,Storage,P0245,1009.54,4,0.15,19.33,0.0191
+TS-00048,2014-01-13,Second,C057,Corporate,India,South,Office Supplies,Storage,P0224,1300.96,12,0,357.56,0.2748
+TS-00049,2016-09-21,First,C137,Corporate,Germany,APAC,Furniture,Furnishings,P0202,1636.36,7,0,197.1,0.1205
+TS-00050,2017-04-27,Standard,C067,Consumer,Australia,APAC,Technology,Phones,P0168,1040.1,8,0,213.65,0.2054
+TS-00051,2015-03-10,First,C139,Corporate,Germany,South,Office Supplies,Storage,P0180,682.25,7,0,169.65,0.2487
+TS-00052,2015-04-05,Standard,C160,Home Office,France,Central,Technology,Phones,P0123,1815.08,4,0,456.43,0.2515
+TS-00053,2014-09-16,First,C184,Home Office,USA,East,Office Supplies,Binders,P0399,1126.78,5,0.1,184.52,0.1638
+TS-00054,2014-12-02,Second,C184,Home Office,UK,Central,Office Supplies,Binders,P0039,2230.75,10,0.15,322.21,0.1444
+TS-00055,2017-04-27,Standard,C089,Consumer,Australia,APAC,Technology,Accessories,P0339,1858.5,11,0,591.93,0.3185
+TS-00056,2016-01-29,First,C229,Consumer,Brazil,South,Furniture,Tables,P0363,1977.15,2,0.4,-1150.49,-0.5819
+TS-00057,2014-11-10,First,C069,Home Office,Japan,EMEA,Office Supplies,Paper,P0126,2317.83,5,0.2,-118.67,-0.0512
+TS-00058,2014-06-27,Second,C008,Consumer,Brazil,South,Office Supplies,Appliances,P0167,1376.24,11,0.15,145.14,0.1055
+TS-00059,2015-01-08,Standard,C022,Corporate,UK,West,Office Supplies,Paper,P0369,830.01,10,0,135.6,0.1634
+TS-00060,2016-04-12,Second,C203,Consumer,Germany,APAC,Office Supplies,Labels,P0048,1153.1,12,0.2,22.25,0.0193
+TS-00061,2015-08-26,Second,C191,Home Office,Japan,East,Furniture,Furnishings,P0181,748.77,10,0.1,-67.88,-0.0907
+TS-00062,2017-12-10,Second,C031,Corporate,France,West,Office Supplies,Storage,P0099,568.68,12,0,130.96,0.2303
+TS-00063,2015-03-20,Second,C059,Corporate,Japan,APAC,Technology,Copiers,P0092,1423.22,9,0,560.51,0.3938
+TS-00064,2015-09-12,First,C033,Corporate,Brazil,Central,Furniture,Chairs,P0053,2338.82,9,0,113.32,0.0485
+TS-00065,2014-01-26,Standard,C211,Corporate,USA,South,Technology,Machines,P0206,1068.32,3,0,318.84,0.2984
+TS-00066,2016-10-04,Standard,C031,Consumer,Australia,East,Furniture,Bookcases,P0311,1950.52,5,0,311.01,0.1594
+TS-00067,2017-05-05,Second,C146,Home Office,Germany,South,Technology,Accessories,P0313,1092.22,8,0,433.48,0.3969
+TS-00068,2014-07-23,First,C020,Corporate,France,APAC,Furniture,Chairs,P0002,213.23,4,0,-12.12,-0.0568
+TS-00069,2016-04-16,First,C060,Corporate,India,West,Office Supplies,Labels,P0321,97.68,5,0,19.93,0.204
+TS-00070,2017-04-22,Second,C212,Corporate,France,Central,Technology,Accessories,P0037,1316.06,11,0,325.56,0.2474
+TS-00071,2014-05-03,Second,C070,Home Office,Brazil,APAC,Furniture,Tables,P0225,1981.69,5,0.2,-756.52,-0.3818
+TS-00072,2014-06-14,Standard,C059,Corporate,Germany,APAC,Technology,Phones,P0392,787.13,5,0,242.69,0.3083
+TS-00073,2017-10-08,First,C112,Consumer,Brazil,East,Office Supplies,Labels,P0047,1139.79,11,0.2,76.76,0.0673
+TS-00074,2016-08-20,Second,C178,Corporate,Brazil,West,Office Supplies,Appliances,P0148,1614.92,3,0.1,184.22,0.1141
+TS-00075,2017-09-18,First,C212,Consumer,Germany,South,Office Supplies,Labels,P0337,229.58,5,0.1,44.59,0.1942
+TS-00076,2017-01-16,First,C114,Consumer,Germany,East,Office Supplies,Appliances,P0105,1253.89,10,0.2,121.97,0.0973
+TS-00077,2015-07-01,Standard,C182,Corporate,France,South,Technology,Accessories,P0160,2116.41,8,0,781.7,0.3694
+TS-00078,2017-02-02,Standard,C166,Consumer,France,East,Furniture,Furnishings,P0256,2381.57,2,0.2,-255.5,-0.1073
+TS-00079,2015-08-21,First,C131,Corporate,France,South,Technology,Machines,P0036,2352.98,4,0.2,172.58,0.0733
+TS-00080,2015-07-20,First,C149,Home Office,Brazil,West,Office Supplies,Storage,P0077,1972.91,5,0,403.32,0.2044
+TS-00081,2016-07-03,Standard,C179,Corporate,UK,West,Technology,Copiers,P0293,1333.56,9,0.15,163.58,0.1227
+TS-00082,2016-02-24,Second,C170,Consumer,France,West,Furniture,Furnishings,P0254,1792.4,12,0.15,-112.56,-0.0628
+TS-00083,2014-03-17,Standard,C020,Consumer,Brazil,South,Furniture,Tables,P0136,257.31,8,0.3,-126.48,-0.4915
+TS-00084,2015-11-25,Second,C161,Home Office,Brazil,Central,Technology,Copiers,P0278,2047.2,11,0.15,417.8,0.2041
+TS-00085,2014-03-15,Standard,C195,Consumer,USA,APAC,Technology,Phones,P0228,1648.87,5,0,492.87,0.2989
+TS-00086,2014-12-07,Second,C096,Consumer,Australia,Central,Technology,Machines,P0075,792.01,1,0,195.36,0.2467
+TS-00087,2015-05-16,First,C175,Home Office,UK,APAC,Technology,Copiers,P0255,1906.2,3,0,741.44,0.389
+TS-00088,2017-04-09,Second,C231,Corporate,India,APAC,Furniture,Chairs,P0347,624.47,5,0,67.54,0.1082
+TS-00089,2017-01-24,Second,C051,Corporate,Australia,West,Furniture,Bookcases,P0248,2370.61,5,0.15,-225.76,-0.0952
+TS-00090,2014-08-07,Standard,C213,Home Office,Australia,West,Furniture,Furnishings,P0141,1388.05,12,0,11.93,0.0086
+TS-00091,2014-01-17,First,C049,Home Office,India,APAC,Technology,Phones,P0348,1202.21,5,0,316.84,0.2635
+TS-00092,2017-09-12,Second,C202,Home Office,Brazil,Central,Technology,Accessories,P0018,2170.1,11,0,588.01,0.271
+TS-00093,2017-04-01,Second,C136,Consumer,India,West,Office Supplies,Paper,P0085,797.59,7,0,196.79,0.2467
+TS-00094,2015-06-11,Standard,C194,Home Office,UK,West,Office Supplies,Storage,P0347,1934.07,8,0,587.38,0.3037
+TS-00095,2017-10-13,First,C192,Corporate,India,Central,Office Supplies,Labels,P0300,1901.82,1,0,316.42,0.1664
+TS-00096,2016-02-20,First,C057,Consumer,USA,APAC,Technology,Machines,P0326,576.5,1,0.1,113.83,0.1975
+TS-00097,2016-08-08,Standard,C061,Home Office,France,South,Technology,Machines,P0199,297.69,1,0,83.5,0.2805
+TS-00098,2016-07-18,First,C026,Corporate,Brazil,EMEA,Office Supplies,Labels,P0316,1786.6,3,0.15,249.91,0.1399
+TS-00099,2016-04-15,First,C095,Home Office,Japan,West,Office Supplies,Binders,P0032,537.1,8,0,125.72,0.2341
+TS-00100,2016-03-26,Standard,C202,Consumer,Japan,South,Office Supplies,Paper,P0125,238.18,4,0,48.1,0.2019
+TS-00101,2014-09-15,First,C001,Consumer,India,EMEA,Technology,Accessories,P0075,513.03,4,0,147.04,0.2866
+TS-00102,2014-09-24,Standard,C092,Consumer,UK,Central,Technology,Machines,P0302,1593.32,1,0,517.64,0.3249
+TS-00103,2015-10-26,Second,C132,Corporate,USA,Central,Furniture,Chairs,P0232,321.69,7,0,18.8,0.0584
+TS-00104,2016-10-28,Standard,C123,Home Office,Australia,APAC,Furniture,Bookcases,P0219,1261.05,8,0,3.98,0.0032
+TS-00105,2017-11-06,Second,C160,Home Office,Japan,South,Furniture,Furnishings,P0196,194.91,2,0.1,-8.64,-0.0443
+TS-00106,2017-05-08,First,C167,Corporate,UK,EMEA,Technology,Machines,P0221,1460.92,2,0,421.34,0.2884
+TS-00107,2016-07-13,Second,C096,Corporate,France,South,Furniture,Furnishings,P0352,968.98,12,0,42.08,0.0434
+TS-00108,2016-08-29,Standard,C143,Consumer,Germany,Central,Furniture,Bookcases,P0301,1047.87,12,0.1,10.46,0.01
+TS-00109,2017-02-24,Second,C154,Home Office,India,Central,Technology,Machines,P0181,997.72,11,0.15,218.49,0.219
+TS-00110,2014-08-01,First,C095,Consumer,USA,APAC,Technology,Accessories,P0391,1167.61,2,0.1,176.43,0.1511
+TS-00111,2015-07-25,First,C069,Corporate,Germany,EMEA,Technology,Accessories,P0093,2339.42,10,0,569.14,0.2433
+TS-00112,2015-07-14,Standard,C037,Corporate,Germany,West,Technology,Machines,P0047,34.53,3,0.15,4.1,0.1187
+TS-00113,2016-12-22,First,C153,Corporate,USA,South,Furniture,Furnishings,P0027,831.33,6,0,37.1,0.0446
+TS-00114,2014-11-15,Second,C156,Home Office,Brazil,Central,Furniture,Bookcases,P0213,667.6,11,0.15,-106.96,-0.1602
+TS-00115,2015-07-14,Standard,C102,Corporate,Germany,South,Furniture,Bookcases,P0004,283.92,11,0.2,-46.09,-0.1623
+TS-00116,2015-02-23,Second,C192,Consumer,Australia,West,Office Supplies,Paper,P0090,708.88,2,0,150.83,0.2128
+TS-00117,2014-09-22,Standard,C112,Home Office,Germany,East,Office Supplies,Labels,P0236,1210.62,11,0.1,265.66,0.2194
+TS-00118,2014-06-09,Second,C030,Corporate,Australia,EMEA,Office Supplies,Labels,P0011,982.53,11,0.15,126.28,0.1285
+TS-00119,2015-10-28,Standard,C102,Home Office,India,West,Furniture,Furnishings,P0382,229.75,2,0,3.1,0.0135
+TS-00120,2015-11-27,Second,C187,Consumer,France,Central,Furniture,Tables,P0121,1234.95,2,0.4,-617.61,-0.5001
+TS-00121,2014-07-30,Second,C194,Consumer,Brazil,East,Furniture,Tables,P0349,1453.71,11,0.3,-527.63,-0.363
+TS-00122,2017-03-02,Second,C162,Home Office,India,West,Technology,Machines,P0141,379.28,2,0.2,37.48,0.0988
+TS-00123,2017-04-26,First,C222,Home Office,USA,Central,Furniture,Tables,P0315,758.77,8,0.2,-279.17,-0.3679
+TS-00124,2017-05-01,Second,C233,Corporate,UK,EMEA,Technology,Copiers,P0165,1339.27,12,0,442.24,0.3302
+TS-00125,2017-05-24,Standard,C182,Consumer,Brazil,Central,Office Supplies,Labels,P0225,1092.24,6,0,206.69,0.1892
+TS-00126,2016-12-09,Second,C174,Corporate,Germany,West,Technology,Accessories,P0324,2204.69,7,0.15,361.83,0.1641
+TS-00127,2017-08-18,First,C224,Corporate,France,Central,Office Supplies,Binders,P0171,1347.95,7,0,294.9,0.2188
+TS-00128,2014-06-16,Standard,C153,Corporate,USA,West,Technology,Accessories,P0159,2323.12,12,0.15,610.18,0.2627
+TS-00129,2017-02-18,Second,C005,Consumer,Japan,APAC,Office Supplies,Storage,P0159,1692.74,12,0,318.42,0.1881
+TS-00130,2015-01-05,Second,C217,Corporate,USA,East,Furniture,Tables,P0260,559.17,3,0.2,-213.42,-0.3817
+TS-00131,2017-01-10,Standard,C213,Home Office,France,West,Technology,Phones,P0370,2105.81,10,0,581.82,0.2763
+TS-00132,2016-06-15,First,C201,Corporate,Brazil,APAC,Furniture,Furnishings,P0120,1732.61,8,0,75.19,0.0434
+TS-00133,2016-12-29,First,C136,Corporate,Australia,East,Furniture,Tables,P0083,895.46,10,0.5,-536.76,-0.5994
+TS-00134,2015-02-13,First,C217,Corporate,USA,Central,Technology,Accessories,P0146,1546.01,6,0,330.66,0.2139
+TS-00135,2014-06-21,Standard,C107,Corporate,Germany,EMEA,Furniture,Tables,P0203,370.69,7,0.3,-143.72,-0.3877
+TS-00136,2016-10-25,Standard,C215,Corporate,Japan,Central,Office Supplies,Paper,P0075,912.29,1,0.1,32.0,0.0351
+TS-00137,2014-10-09,Standard,C066,Corporate,UK,APAC,Furniture,Tables,P0077,1998.04,12,0.5,-1381.4,-0.6914
+TS-00138,2017-01-28,Standard,C108,Consumer,Brazil,West,Technology,Copiers,P0033,585.58,2,0,133.48,0.2279
+TS-00139,2014-08-16,Standard,C158,Home Office,Japan,Central,Office Supplies,Labels,P0124,1524.05,10,0,322.87,0.2119
+TS-00140,2017-03-14,First,C140,Home Office,Germany,APAC,Office Supplies,Paper,P0200,223.76,6,0,40.12,0.1793
+TS-00141,2016-08-20,First,C027,Corporate,Japan,West,Furniture,Furnishings,P0069,1798.61,6,0,25.93,0.0144
+TS-00142,2014-04-01,First,C123,Corporate,France,APAC,Office Supplies,Labels,P0070,436.71,11,0.2,46.84,0.1073
+TS-00143,2014-05-10,Second,C209,Consumer,Brazil,West,Technology,Copiers,P0130,499.79,4,0,141.31,0.2827
+TS-00144,2014-03-16,Second,C032,Corporate,Japan,West,Technology,Accessories,P0224,2071.89,1,0.1,516.88,0.2495
+TS-00145,2016-03-30,Second,C206,Corporate,USA,West,Technology,Copiers,P0373,2337.46,8,0.2,140.11,0.0599
+TS-00146,2016-05-19,Standard,C084,Home Office,India,East,Furniture,Furnishings,P0157,1318.23,6,0,166.27,0.1261
+TS-00147,2016-07-02,First,C112,Consumer,India,APAC,Technology,Copiers,P0328,1076.5,8,0,305.74,0.284
+TS-00148,2014-04-28,Standard,C037,Corporate,Brazil,EMEA,Furniture,Furnishings,P0018,1926.61,11,0,-94.34,-0.049
+TS-00149,2014-09-16,Second,C096,Home Office,Brazil,West,Furniture,Chairs,P0391,881.92,10,0,0.41,0.0005
+TS-00150,2014-06-07,Standard,C030,Home Office,Germany,West,Technology,Accessories,P0377,967.32,11,0,245.47,0.2538
+TS-00151,2015-01-17,First,C235,Corporate,Brazil,EMEA,Office Supplies,Labels,P0103,300.27,5,0.2,16.57,0.0552
+TS-00152,2014-09-09,First,C217,Corporate,Japan,East,Furniture,Bookcases,P0342,2158.86,8,0,274.38,0.1271
+TS-00153,2015-12-13,First,C045,Home Office,Japan,EMEA,Technology,Phones,P0261,711.06,5,0,193.97,0.2728
+TS-00154,2015-04-05,First,C147,Consumer,Japan,East,Furniture,Chairs,P0240,1901.09,1,0.1,-268.46,-0.1412
+TS-00155,2017-02-03,First,C019,Consumer,France,West,Furniture,Bookcases,P0163,967.62,12,0.2,-197.88,-0.2045
+TS-00156,2017-08-08,Standard,C111,Corporate,Germany,APAC,Furniture,Furnishings,P0064,1251.32,3,0,57.86,0.0462
+TS-00157,2016-11-27,Second,C217,Consumer,USA,East,Furniture,Tables,P0129,787.93,12,0.4,-364.64,-0.4628
+TS-00158,2015-02-07,First,C165,Consumer,France,APAC,Technology,Machines,P0304,740.72,9,0,207.7,0.2804
+TS-00159,2017-04-04,Standard,C021,Home Office,Germany,EMEA,Furniture,Chairs,P0329,1735.11,10,0.1,9.3,0.0054
+TS-00160,2017-03-27,First,C140,Home Office,India,South,Office Supplies,Paper,P0329,1491.1,1,0.2,-20.59,-0.0138
+TS-00161,2015-09-11,Second,C053,Home Office,Japan,South,Office Supplies,Paper,P0311,727.89,2,0,180.73,0.2483
+TS-00162,2014-10-22,First,C144,Home Office,USA,West,Office Supplies,Storage,P0164,2341.39,3,0.1,406.05,0.1734
+TS-00163,2015-05-11,First,C108,Corporate,UK,South,Office Supplies,Binders,P0082,610.05,2,0,126.7,0.2077
+TS-00164,2015-11-02,Second,C226,Consumer,India,East,Technology,Machines,P0255,1205.87,9,0.2,202.19,0.1677
+TS-00165,2014-02-17,First,C226,Home Office,Brazil,South,Furniture,Furnishings,P0147,2320.71,4,0.1,20.33,0.0088
+TS-00166,2017-01-04,Second,C094,Corporate,Germany,East,Furniture,Bookcases,P0206,2120.24,12,0.1,-37.67,-0.0178
+TS-00167,2014-04-15,First,C175,Corporate,USA,EMEA,Technology,Accessories,P0066,706.87,7,0.2,87.41,0.1237
+TS-00168,2014-07-18,First,C131,Corporate,Australia,EMEA,Office Supplies,Storage,P0257,2254.7,3,0,405.08,0.1797
+TS-00169,2014-03-24,Standard,C084,Consumer,Japan,APAC,Furniture,Bookcases,P0084,812.64,8,0.2,-46.55,-0.0573
+TS-00170,2016-03-15,First,C145,Home Office,India,West,Technology,Machines,P0244,1227.41,9,0.2,251.78,0.2051
+TS-00171,2014-02-04,First,C162,Home Office,Germany,Central,Office Supplies,Storage,P0306,2352.16,10,0,572.22,0.2433
+TS-00172,2016-08-29,Standard,C135,Home Office,Australia,East,Office Supplies,Labels,P0076,1736.93,10,0.2,-64.15,-0.0369
+TS-00173,2017-10-26,First,C053,Home Office,Australia,APAC,Furniture,Bookcases,P0257,281.55,1,0.2,-36.93,-0.1312
+TS-00174,2017-06-06,First,C123,Home Office,Australia,East,Office Supplies,Binders,P0161,1254.47,9,0.1,196.19,0.1564
+TS-00175,2014-12-21,Standard,C072,Corporate,India,EMEA,Office Supplies,Labels,P0116,863.2,12,0,168.18,0.1948
+TS-00176,2015-09-02,First,C240,Home Office,India,APAC,Office Supplies,Paper,P0148,1183.83,8,0.1,129.23,0.1092
+TS-00177,2014-09-07,Standard,C089,Corporate,Brazil,West,Technology,Copiers,P0336,2291.97,3,0,963.39,0.4203
+TS-00178,2015-06-10,Standard,C028,Consumer,UK,East,Technology,Copiers,P0125,1990.53,5,0,661.98,0.3326
+TS-00179,2014-04-14,Standard,C002,Home Office,France,East,Technology,Accessories,P0209,144.93,7,0.1,29.76,0.2053
+TS-00180,2017-08-30,Second,C166,Home Office,Germany,East,Office Supplies,Appliances,P0394,1819.07,5,0.1,195.49,0.1075
+TS-00181,2014-07-03,Standard,C215,Home Office,Australia,APAC,Technology,Accessories,P0254,1741.02,1,0,377.93,0.2171
+TS-00182,2015-01-17,Second,C073,Consumer,Brazil,Central,Technology,Machines,P0329,730.17,10,0,253.39,0.347
+TS-00183,2017-01-17,First,C066,Consumer,France,EMEA,Technology,Copiers,P0008,1133.89,4,0,295.55,0.2607
+TS-00184,2015-11-22,Second,C132,Home Office,Japan,East,Office Supplies,Labels,P0045,437.68,11,0.15,68.21,0.1558
+TS-00185,2016-03-31,Second,C085,Consumer,India,East,Technology,Phones,P0299,1156.34,4,0,344.03,0.2975
+TS-00186,2017-03-19,Second,C041,Home Office,Australia,West,Furniture,Tables,P0352,1668.79,1,0.5,-956.95,-0.5734
+TS-00187,2016-10-26,Standard,C123,Home Office,France,Central,Technology,Machines,P0233,1540.13,5,0.1,282.72,0.1836
+TS-00188,2017-05-25,Standard,C175,Home Office,USA,EMEA,Office Supplies,Appliances,P0270,2192.46,9,0,431.49,0.1968
+TS-00189,2016-07-03,Second,C219,Consumer,Brazil,EMEA,Technology,Machines,P0060,287.06,9,0,78.78,0.2744
+TS-00190,2017-10-25,Standard,C132,Consumer,Australia,EMEA,Furniture,Furnishings,P0234,1080.25,1,0.2,-143.21,-0.1326
+TS-00191,2017-02-28,First,C019,Home Office,Germany,West,Furniture,Furnishings,P0217,1741.41,7,0,162.92,0.0936
+TS-00192,2015-12-07,Standard,C074,Home Office,Australia,Central,Technology,Phones,P0093,2244.31,2,0.2,99.55,0.0444
+TS-00193,2014-10-05,First,C035,Corporate,Japan,South,Technology,Copiers,P0061,1087.52,7,0.15,302.27,0.2779
+TS-00194,2015-01-01,Standard,C077,Home Office,Brazil,East,Technology,Copiers,P0345,1752.3,4,0,634.9,0.3623
+TS-00195,2017-01-20,First,C196,Corporate,USA,East,Office Supplies,Labels,P0017,609.08,6,0,122.49,0.2011
+TS-00196,2017-09-14,Second,C154,Consumer,Germany,East,Office Supplies,Labels,P0126,510.47,2,0,171.61,0.3362
+TS-00197,2014-04-01,First,C148,Consumer,Japan,EMEA,Office Supplies,Appliances,P0296,537.1,1,0,95.98,0.1787
+TS-00198,2017-05-09,Second,C077,Consumer,India,West,Technology,Machines,P0032,2105.49,11,0,629.52,0.299
+TS-00199,2017-02-14,First,C098,Home Office,Japan,APAC,Technology,Accessories,P0357,1036.74,8,0,432.7,0.4174
+TS-00200,2016-05-02,Standard,C218,Corporate,UK,South,Office Supplies,Paper,P0154,457.63,9,0.2,8.86,0.0194
+TS-00201,2017-12-20,Second,C166,Consumer,USA,EMEA,Furniture,Furnishings,P0231,1002.17,7,0,30.75,0.0307
+TS-00202,2016-01-30,Standard,C049,Consumer,UK,West,Furniture,Chairs,P0246,917.66,10,0,77.77,0.0847
+TS-00203,2015-03-04,Standard,C179,Consumer,UK,East,Office Supplies,Storage,P0204,2250.44,12,0,491.4,0.2184
+TS-00204,2015-05-06,Second,C067,Corporate,Japan,South,Technology,Machines,P0263,1129.68,11,0.1,142.61,0.1262
+TS-00205,2016-10-15,First,C222,Home Office,UK,South,Office Supplies,Binders,P0380,1832.68,6,0,338.04,0.1845
+TS-00206,2014-10-26,Standard,C085,Home Office,UK,EMEA,Furniture,Tables,P0195,1398.36,7,0.3,-548.83,-0.3925
+TS-00207,2017-03-12,First,C165,Home Office,Brazil,APAC,Furniture,Furnishings,P0236,2265.45,6,0,146.93,0.0649
+TS-00208,2014-12-11,First,C165,Consumer,Germany,East,Technology,Machines,P0269,1734.35,8,0,420.23,0.2423
+TS-00209,2014-03-11,Standard,C130,Consumer,Brazil,South,Furniture,Bookcases,P0192,347.23,11,0,29.88,0.0861
+TS-00210,2014-05-04,Standard,C005,Home Office,India,South,Technology,Copiers,P0275,57.44,9,0.15,10.16,0.1769
+TS-00211,2015-08-11,Second,C209,Consumer,Japan,Central,Furniture,Furnishings,P0137,2204.96,9,0,140.99,0.0639
+TS-00212,2016-03-23,First,C212,Corporate,USA,South,Furniture,Tables,P0335,1364.71,12,0.4,-614.91,-0.4506
+TS-00213,2017-08-23,Standard,C128,Corporate,Australia,South,Furniture,Bookcases,P0331,917.66,8,0,8.38,0.0091
+TS-00214,2015-11-10,Second,C012,Home Office,USA,Central,Technology,Phones,P0351,566.84,12,0.2,34.58,0.061
+TS-00215,2015-07-29,Second,C238,Consumer,USA,West,Technology,Phones,P0154,57.27,4,0,17.25,0.3012
+TS-00216,2014-11-29,Second,C194,Home Office,France,South,Technology,Accessories,P0353,1631.34,9,0.1,213.77,0.131
+TS-00217,2014-06-10,First,C102,Consumer,Japan,Central,Technology,Machines,P0016,1060.27,2,0.1,164.92,0.1555
+TS-00218,2017-07-22,Standard,C175,Corporate,Australia,East,Office Supplies,Appliances,P0044,866.83,7,0.15,36.98,0.0427
+TS-00219,2017-06-20,First,C100,Home Office,Japan,Central,Office Supplies,Paper,P0185,215.25,3,0.15,14.66,0.0681
+TS-00220,2014-08-07,Standard,C023,Corporate,France,South,Furniture,Bookcases,P0221,876.6,5,0,-7.75,-0.0088
+TS-00221,2016-07-08,Second,C004,Consumer,India,Central,Technology,Copiers,P0212,233.29,9,0,53.23,0.2282
+TS-00222,2016-03-05,Standard,C069,Home Office,India,EMEA,Furniture,Chairs,P0138,423.61,7,0,4.19,0.0099
+TS-00223,2016-10-06,Standard,C185,Consumer,Brazil,South,Furniture,Bookcases,P0305,676.79,5,0.2,-74.69,-0.1104
+TS-00224,2017-06-16,First,C098,Consumer,Japan,East,Furniture,Furnishings,P0226,745.09,7,0.1,-56.88,-0.0763
+TS-00225,2015-11-17,Second,C082,Consumer,India,West,Office Supplies,Labels,P0377,783.18,12,0,148.02,0.189
+TS-00226,2017-11-24,Second,C030,Home Office,UK,East,Technology,Copiers,P0304,795.61,5,0.15,134.55,0.1691
+TS-00227,2017-01-22,Standard,C210,Home Office,Australia,South,Furniture,Bookcases,P0345,2264.28,4,0.2,-208.67,-0.0922
+TS-00228,2016-10-19,Standard,C115,Consumer,Brazil,West,Furniture,Tables,P0299,1587.62,12,0.5,-1111.53,-0.7001
+TS-00229,2016-03-31,First,C091,Home Office,France,Central,Technology,Copiers,P0332,1901.92,6,0,626.11,0.3292
+TS-00230,2017-06-08,Standard,C131,Corporate,UK,South,Furniture,Furnishings,P0229,272.15,2,0,22.85,0.084
+TS-00231,2016-02-06,Second,C107,Home Office,USA,EMEA,Office Supplies,Appliances,P0060,1663.24,3,0.1,311.7,0.1874
+TS-00232,2014-10-18,Second,C122,Corporate,USA,South,Office Supplies,Storage,P0225,1886.56,9,0.2,73.9,0.0392
+TS-00233,2017-11-27,Standard,C174,Consumer,France,West,Office Supplies,Storage,P0380,126.35,12,0,33.53,0.2654
+TS-00234,2015-05-15,Standard,C205,Home Office,Australia,East,Technology,Accessories,P0323,807.76,7,0.2,102.17,0.1265
+TS-00235,2015-01-13,First,C055,Corporate,UK,Central,Furniture,Furnishings,P0143,1774.98,4,0.2,-286.7,-0.1615
+TS-00236,2017-12-12,Standard,C068,Home Office,Brazil,East,Furniture,Bookcases,P0271,890.59,4,0.2,-131.06,-0.1472
+TS-00237,2017-08-01,Standard,C209,Corporate,India,EMEA,Office Supplies,Labels,P0315,954.25,2,0.1,92.49,0.0969
+TS-00238,2017-04-23,Second,C178,Corporate,France,Central,Furniture,Chairs,P0262,587.8,2,0,61.34,0.1044
+TS-00239,2016-03-06,First,C239,Consumer,France,EMEA,Office Supplies,Labels,P0285,933.23,3,0.2,-9.95,-0.0107
+TS-00240,2014-12-08,Second,C003,Consumer,Brazil,East,Office Supplies,Storage,P0070,768.7,8,0,124.66,0.1622
+TS-00241,2015-02-04,Second,C043,Home Office,USA,APAC,Office Supplies,Labels,P0290,1198.03,11,0.2,-51.0,-0.0426
+TS-00242,2014-03-05,First,C191,Consumer,Brazil,West,Furniture,Tables,P0282,555.13,5,0.5,-311.77,-0.5616
+TS-00243,2016-11-12,Standard,C109,Corporate,USA,EMEA,Furniture,Bookcases,P0377,1979.41,6,0,125.47,0.0634
+TS-00244,2017-08-31,Standard,C054,Consumer,Japan,South,Furniture,Tables,P0364,645.5,2,0.2,-254.23,-0.3938
+TS-00245,2017-06-03,First,C072,Consumer,France,EMEA,Technology,Copiers,P0166,351.38,4,0,113.21,0.3222
+TS-00246,2017-12-12,Standard,C193,Home Office,Australia,West,Office Supplies,Storage,P0031,2286.71,9,0,363.44,0.1589
+TS-00247,2015-07-22,First,C101,Home Office,Brazil,East,Technology,Accessories,P0073,614.23,12,0.1,153.6,0.2501
+TS-00248,2017-03-28,Second,C132,Home Office,India,South,Technology,Machines,P0356,912.91,2,0,205.8,0.2254
+TS-00249,2016-01-26,First,C179,Corporate,Japan,EMEA,Office Supplies,Appliances,P0033,25.89,12,0,5.52,0.2132
+TS-00250,2016-12-30,Second,C141,Corporate,France,East,Office Supplies,Paper,P0290,1197.42,6,0,197.6,0.165
+TS-00251,2016-09-20,Second,C117,Consumer,Germany,Central,Office Supplies,Binders,P0220,1510.31,8,0,438.21,0.2901
+TS-00252,2015-02-19,First,C093,Home Office,India,West,Technology,Accessories,P0043,398.37,5,0,147.19,0.3695
+TS-00253,2016-02-01,Standard,C001,Consumer,UK,South,Technology,Accessories,P0245,1508.94,12,0,422.9,0.2803
+TS-00254,2014-06-09,Standard,C221,Home Office,Australia,APAC,Furniture,Chairs,P0356,1079.26,1,0.1,-22.23,-0.0206
+TS-00255,2014-09-28,Standard,C098,Consumer,France,South,Office Supplies,Binders,P0329,232.61,2,0,41.87,0.18
+TS-00256,2017-10-18,Second,C090,Home Office,UK,EMEA,Furniture,Bookcases,P0322,40.17,11,0,6.23,0.1551
+TS-00257,2014-11-07,First,C099,Home Office,Japan,South,Office Supplies,Labels,P0220,2066.71,2,0,488.44,0.2363
+TS-00258,2015-10-07,First,C007,Corporate,India,APAC,Furniture,Chairs,P0106,220.51,9,0,17.59,0.0798
+TS-00259,2016-11-26,Second,C164,Home Office,USA,South,Technology,Accessories,P0271,723.39,1,0,199.33,0.2755
+TS-00260,2014-01-25,Second,C140,Consumer,France,South,Office Supplies,Storage,P0391,2068.74,10,0.15,177.47,0.0858
+TS-00261,2016-08-22,Second,C130,Home Office,India,Central,Furniture,Bookcases,P0322,52.83,4,0,8.86,0.1677
+TS-00262,2017-12-30,Second,C022,Corporate,India,APAC,Technology,Copiers,P0041,977.42,11,0,237.55,0.243
+TS-00263,2016-11-13,Standard,C015,Home Office,UK,West,Furniture,Chairs,P0045,949.94,11,0,38.19,0.0402
+TS-00264,2016-06-08,Standard,C004,Home Office,France,EMEA,Furniture,Furnishings,P0360,150.97,11,0,16.58,0.1098
+TS-00265,2014-01-24,Second,C188,Corporate,USA,EMEA,Furniture,Furnishings,P0395,1250.99,12,0,91.3,0.073
+TS-00266,2014-03-02,Second,C117,Corporate,Japan,EMEA,Office Supplies,Appliances,P0029,172.02,12,0,41.73,0.2426
+TS-00267,2016-10-20,Standard,C220,Corporate,Germany,East,Technology,Accessories,P0126,627.18,2,0,193.21,0.3081
+TS-00268,2014-04-05,Standard,C083,Corporate,UK,East,Office Supplies,Storage,P0214,445.93,1,0.15,64.25,0.1441
+TS-00269,2015-10-18,Standard,C103,Home Office,USA,West,Office Supplies,Binders,P0239,304.17,11,0,78.72,0.2588
+TS-00270,2015-08-02,Second,C145,Consumer,India,EMEA,Office Supplies,Storage,P0379,1107.06,6,0,333.85,0.3016
+TS-00271,2017-06-29,Standard,C060,Corporate,Japan,EMEA,Furniture,Furnishings,P0326,2333.02,4,0,298.36,0.1279
+TS-00272,2017-11-21,Standard,C136,Consumer,UK,APAC,Furniture,Tables,P0215,915.53,12,0.2,-225.09,-0.2459
+TS-00273,2016-10-04,First,C022,Home Office,USA,West,Furniture,Chairs,P0259,241.4,4,0.15,-21.65,-0.0897
+TS-00274,2014-10-01,Standard,C075,Consumer,India,EMEA,Technology,Copiers,P0162,1371.41,7,0,348.36,0.254
+TS-00275,2016-03-15,Standard,C040,Corporate,USA,South,Technology,Machines,P0085,667.25,2,0,237.71,0.3563
+TS-00276,2016-07-09,Second,C119,Corporate,India,Central,Office Supplies,Storage,P0062,1295.5,4,0.2,135.65,0.1047
+TS-00277,2014-07-05,Second,C102,Home Office,Germany,APAC,Furniture,Tables,P0347,1455.86,4,0.3,-579.82,-0.3983
+TS-00278,2015-09-05,Standard,C119,Consumer,USA,South,Office Supplies,Paper,P0072,2053.95,9,0,493.93,0.2405
+TS-00279,2014-09-06,Standard,C150,Consumer,India,East,Furniture,Bookcases,P0039,491.56,7,0.1,-37.31,-0.0759
+TS-00280,2014-02-14,Standard,C011,Home Office,Brazil,South,Furniture,Chairs,P0026,1946.13,2,0.1,-269.45,-0.1385
+TS-00281,2014-12-11,Standard,C071,Home Office,India,South,Technology,Copiers,P0229,1200.78,7,0.15,217.59,0.1812
+TS-00282,2014-11-01,Standard,C023,Home Office,India,West,Furniture,Chairs,P0197,1207.36,9,0.2,-107.75,-0.0892
+TS-00283,2014-10-09,Second,C123,Home Office,Brazil,EMEA,Office Supplies,Paper,P0177,612.97,9,0,188.22,0.3071
+TS-00284,2017-03-04,Standard,C230,Corporate,India,West,Technology,Machines,P0030,447.96,6,0,131.79,0.2942
+TS-00285,2016-08-24,First,C015,Home Office,UK,East,Technology,Machines,P0295,2338.07,2,0,650.58,0.2783
+TS-00286,2016-03-06,First,C008,Consumer,Japan,East,Office Supplies,Paper,P0291,1430.2,12,0.1,138.99,0.0972
+TS-00287,2017-02-28,Standard,C006,Corporate,Brazil,EMEA,Furniture,Chairs,P0001,755.55,8,0,68.52,0.0907
+TS-00288,2015-11-11,Standard,C038,Consumer,France,West,Technology,Accessories,P0397,1726.31,6,0,551.64,0.3195
+TS-00289,2014-08-16,Second,C035,Consumer,France,West,Technology,Machines,P0375,1696.8,11,0.15,214.07,0.1262
+TS-00290,2016-06-13,Standard,C171,Home Office,France,West,Technology,Copiers,P0194,434.6,9,0.1,81.14,0.1867
+TS-00291,2015-09-21,First,C009,Consumer,France,East,Technology,Machines,P0309,1754.62,12,0.15,378.61,0.2158
+TS-00292,2015-10-14,Second,C191,Home Office,USA,EMEA,Technology,Accessories,P0122,267.78,8,0,61.8,0.2308
+TS-00293,2015-12-12,Standard,C178,Home Office,USA,Central,Office Supplies,Paper,P0180,1975.56,11,0.1,183.59,0.0929
+TS-00294,2015-06-10,Second,C127,Consumer,Australia,South,Furniture,Bookcases,P0180,1062.96,7,0,77.51,0.0729
+TS-00295,2017-01-23,Standard,C076,Corporate,Germany,EMEA,Office Supplies,Binders,P0164,1569.31,11,0,361.27,0.2302
+TS-00296,2015-06-19,First,C230,Corporate,USA,East,Furniture,Bookcases,P0174,2133.28,3,0,163.61,0.0767
+TS-00297,2017-05-01,Standard,C026,Home Office,Japan,Central,Technology,Copiers,P0106,1046.55,11,0,270.34,0.2583
+TS-00298,2015-01-25,Second,C061,Home Office,USA,APAC,Office Supplies,Labels,P0026,1305.5,11,0,243.71,0.1867
+TS-00299,2016-03-15,First,C123,Consumer,UK,Central,Technology,Copiers,P0050,878.77,7,0,245.75,0.2797
+TS-00300,2014-02-22,Second,C201,Home Office,Australia,West,Furniture,Chairs,P0242,2345.4,8,0,306.73,0.1308
+TS-00301,2016-09-28,Second,C012,Consumer,India,APAC,Technology,Machines,P0226,1315.02,3,0.1,323.65,0.2461
+TS-00302,2016-08-10,Standard,C172,Corporate,Japan,EMEA,Office Supplies,Paper,P0278,166.7,12,0,31.4,0.1884
+TS-00303,2016-04-27,Second,C147,Home Office,UK,Central,Technology,Accessories,P0244,2021.1,9,0.15,483.94,0.2394
+TS-00304,2015-09-05,Standard,C194,Home Office,Brazil,Central,Furniture,Furnishings,P0089,1215.0,9,0,53.06,0.0437
+TS-00305,2014-12-09,Standard,C214,Consumer,India,Central,Furniture,Chairs,P0164,1027.63,11,0.15,-48.64,-0.0473
+TS-00306,2014-05-18,Standard,C202,Home Office,Australia,South,Furniture,Furnishings,P0058,1333.89,5,0.2,-41.66,-0.0312
+TS-00307,2016-04-28,Second,C223,Home Office,Japan,EMEA,Furniture,Chairs,P0211,1406.77,2,0,54.43,0.0387
+TS-00308,2015-06-25,Second,C037,Home Office,Australia,EMEA,Office Supplies,Appliances,P0020,1145.85,3,0,241.94,0.2111
+TS-00309,2016-03-21,Second,C080,Consumer,India,APAC,Office Supplies,Paper,P0252,1151.02,5,0.1,254.91,0.2215
+TS-00310,2017-11-26,Second,C069,Consumer,Australia,East,Technology,Phones,P0310,735.14,12,0.2,96.81,0.1317
+TS-00311,2017-08-15,Standard,C132,Corporate,France,East,Furniture,Chairs,P0034,2193.97,7,0.2,-250.14,-0.114
+TS-00312,2015-09-30,Standard,C225,Consumer,UK,EMEA,Technology,Copiers,P0030,2112.81,1,0,421.95,0.1997
+TS-00313,2015-05-26,First,C237,Consumer,USA,West,Furniture,Furnishings,P0349,1697.03,5,0.1,-6.06,-0.0036
+TS-00314,2014-03-04,Standard,C215,Corporate,India,EMEA,Furniture,Tables,P0384,1081.73,8,0.4,-619.93,-0.5731
+TS-00315,2017-11-11,Second,C167,Consumer,Australia,South,Furniture,Tables,P0263,138.17,10,0.3,-65.66,-0.4752
+TS-00316,2014-02-11,Standard,C065,Corporate,India,East,Technology,Phones,P0365,1560.74,10,0,374.37,0.2399
+TS-00317,2017-12-23,First,C212,Corporate,Australia,South,Technology,Machines,P0300,2046.78,8,0,631.26,0.3084
+TS-00318,2014-07-29,Second,C017,Home Office,Japan,APAC,Furniture,Tables,P0142,1433.18,5,0.2,-427.71,-0.2984
+TS-00319,2017-08-04,Standard,C231,Corporate,Germany,APAC,Office Supplies,Storage,P0308,1712.4,11,0,415.76,0.2428
+TS-00320,2016-04-07,Second,C067,Home Office,Australia,East,Technology,Machines,P0208,1736.65,11,0.2,305.44,0.1759
+TS-00321,2016-03-06,First,C164,Home Office,Brazil,APAC,Technology,Phones,P0344,2387.51,4,0.1,488.95,0.2048
+TS-00322,2016-01-05,Standard,C121,Consumer,France,APAC,Technology,Machines,P0380,2106.06,3,0,557.94,0.2649
+TS-00323,2015-06-14,Second,C202,Home Office,Japan,West,Technology,Accessories,P0191,1577.55,4,0.1,357.93,0.2269
+TS-00324,2015-06-18,Second,C228,Corporate,UK,Central,Technology,Machines,P0257,1139.88,11,0,455.79,0.3999
+TS-00325,2014-09-03,First,C229,Home Office,Brazil,West,Technology,Copiers,P0074,1003.2,3,0,346.86,0.3458
+TS-00326,2015-10-10,First,C015,Consumer,Germany,South,Technology,Accessories,P0232,811.66,3,0.1,168.66,0.2078
+TS-00327,2015-07-15,Second,C110,Home Office,Brazil,East,Furniture,Chairs,P0197,1185.19,2,0,7.95,0.0067
+TS-00328,2014-01-10,Standard,C174,Home Office,Germany,West,Furniture,Chairs,P0321,2281.16,6,0,30.4,0.0133
+TS-00329,2015-05-25,Second,C117,Corporate,Japan,East,Furniture,Tables,P0223,264.45,9,0.3,-110.0,-0.416
+TS-00330,2017-11-07,Standard,C058,Corporate,France,West,Furniture,Tables,P0109,1805.28,3,0.2,-602.78,-0.3339
+TS-00331,2014-02-14,First,C160,Consumer,Germany,West,Technology,Accessories,P0305,1712.44,1,0.15,329.54,0.1924
+TS-00332,2014-04-09,Second,C098,Home Office,USA,Central,Technology,Phones,P0281,134.8,2,0.15,18.61,0.1381
+TS-00333,2015-06-02,First,C070,Consumer,France,APAC,Office Supplies,Paper,P0215,1652.06,1,0,329.95,0.1997
+TS-00334,2014-08-03,First,C052,Corporate,India,Central,Technology,Phones,P0268,1887.73,8,0,587.09,0.311
+TS-00335,2015-02-18,Standard,C001,Corporate,Germany,East,Office Supplies,Appliances,P0344,113.79,8,0,22.57,0.1983
+TS-00336,2014-07-02,Second,C165,Consumer,UK,Central,Furniture,Furnishings,P0234,1875.27,2,0,13.17,0.007
+TS-00337,2015-08-30,Second,C190,Consumer,USA,Central,Office Supplies,Appliances,P0049,1955.36,1,0,336.37,0.172
+TS-00338,2014-04-04,First,C069,Home Office,USA,APAC,Furniture,Chairs,P0191,425.82,6,0.2,-26.47,-0.0622
+TS-00339,2015-12-03,Second,C167,Corporate,France,South,Furniture,Bookcases,P0058,2310.3,5,0.15,-221.85,-0.096
+TS-00340,2014-09-29,First,C174,Consumer,Brazil,Central,Technology,Phones,P0093,1010.15,10,0.2,67.66,0.067
+TS-00341,2017-06-05,Second,C113,Home Office,Germany,Central,Office Supplies,Storage,P0033,2072.93,12,0,336.77,0.1625
+TS-00342,2015-06-20,First,C224,Consumer,Japan,APAC,Technology,Machines,P0266,2086.63,9,0,638.8,0.3061
+TS-00343,2016-12-07,Standard,C215,Corporate,Germany,APAC,Technology,Phones,P0006,1749.43,8,0.1,302.74,0.1731
+TS-00344,2017-08-10,Standard,C085,Corporate,India,East,Furniture,Furnishings,P0026,198.18,8,0.1,-18.1,-0.0913
+TS-00345,2016-11-04,Second,C031,Corporate,Brazil,East,Furniture,Furnishings,P0382,207.62,8,0.2,-14.54,-0.07
+TS-00346,2017-08-31,Standard,C203,Corporate,India,South,Furniture,Bookcases,P0261,105.28,9,0,9.57,0.0909
+TS-00347,2017-02-25,First,C122,Corporate,Japan,West,Furniture,Furnishings,P0367,1984.24,4,0.2,-321.57,-0.1621
+TS-00348,2016-07-15,First,C134,Home Office,Japan,East,Furniture,Bookcases,P0360,25.23,6,0,3.39,0.1344
+TS-00349,2014-08-06,Standard,C031,Corporate,Australia,East,Furniture,Chairs,P0111,1975.98,12,0.15,-41.98,-0.0212
+TS-00350,2016-07-25,Second,C169,Consumer,France,South,Furniture,Tables,P0256,130.67,11,0.5,-74.12,-0.5672
+TS-00351,2014-01-09,Standard,C027,Home Office,Australia,South,Technology,Phones,P0337,2016.38,8,0,582.65,0.289
+TS-00352,2017-05-14,Second,C102,Home Office,Japan,South,Technology,Machines,P0151,1016.42,10,0,275.61,0.2712
+TS-00353,2016-07-16,Second,C183,Corporate,UK,EMEA,Furniture,Chairs,P0103,1686.03,12,0,159.79,0.0948
+TS-00354,2015-03-06,First,C139,Home Office,Japan,West,Technology,Machines,P0364,2212.44,3,0,547.52,0.2475
+TS-00355,2014-08-25,First,C074,Corporate,Australia,EMEA,Office Supplies,Labels,P0007,1378.12,11,0.15,50.26,0.0365
+TS-00356,2016-12-06,Second,C193,Corporate,France,East,Furniture,Bookcases,P0147,146.29,1,0,-4.99,-0.0341
+TS-00357,2017-10-31,First,C223,Consumer,UK,APAC,Office Supplies,Paper,P0381,1886.77,4,0,349.74,0.1854
+TS-00358,2017-08-18,First,C171,Consumer,Germany,EMEA,Technology,Copiers,P0196,1886.65,12,0,646.33,0.3426
+TS-00359,2016-03-04,Second,C213,Home Office,UK,Central,Office Supplies,Storage,P0325,50.86,5,0,7.97,0.1567
+TS-00360,2017-12-14,Second,C115,Home Office,France,EMEA,Technology,Machines,P0350,1777.51,4,0,426.84,0.2401
+TS-00361,2014-06-02,Standard,C150,Home Office,India,EMEA,Furniture,Chairs,P0003,304.06,1,0.15,-24.97,-0.0821
+TS-00362,2015-11-08,First,C158,Consumer,India,East,Office Supplies,Paper,P0252,2230.14,10,0,576.53,0.2585
+TS-00363,2017-03-18,Standard,C107,Consumer,Australia,APAC,Technology,Machines,P0048,776.5,4,0,165.32,0.2129
+TS-00364,2015-12-17,First,C136,Home Office,Brazil,West,Furniture,Chairs,P0288,807.94,5,0,39.31,0.0487
+TS-00365,2017-08-22,Second,C098,Home Office,USA,West,Furniture,Bookcases,P0198,1080.69,11,0,143.98,0.1332
+TS-00366,2015-06-10,Second,C012,Consumer,India,EMEA,Technology,Machines,P0334,1976.62,6,0.2,198.96,0.1007
+TS-00367,2015-01-30,First,C199,Consumer,UK,Central,Office Supplies,Labels,P0351,418.4,9,0,81.99,0.196
+TS-00368,2016-05-18,First,C210,Home Office,USA,APAC,Furniture,Chairs,P0383,2111.16,12,0.15,-210.31,-0.0996
+TS-00369,2017-11-06,First,C019,Corporate,UK,APAC,Furniture,Bookcases,P0133,809.48,2,0,116.39,0.1438
+TS-00370,2016-04-14,First,C031,Home Office,Germany,South,Office Supplies,Appliances,P0329,1050.6,1,0.15,120.54,0.1147
+TS-00371,2017-06-20,First,C023,Home Office,India,Central,Furniture,Bookcases,P0392,871.33,9,0,35.86,0.0412
+TS-00372,2016-06-15,Standard,C192,Home Office,Australia,Central,Office Supplies,Appliances,P0280,1148.09,9,0,337.22,0.2937
+TS-00373,2015-08-28,First,C037,Corporate,USA,APAC,Technology,Accessories,P0022,2131.01,12,0.1,462.9,0.2172
+TS-00374,2014-01-11,First,C190,Home Office,Japan,EMEA,Technology,Copiers,P0109,2273.81,5,0,677.64,0.298
+TS-00375,2016-04-25,First,C219,Consumer,Germany,East,Technology,Accessories,P0385,545.48,5,0,194.21,0.356
+TS-00376,2017-01-29,Standard,C186,Consumer,Brazil,West,Office Supplies,Labels,P0170,1618.61,5,0,435.68,0.2692
+TS-00377,2016-01-02,First,C079,Consumer,France,West,Furniture,Chairs,P0290,1494.45,4,0.1,-111.24,-0.0744
+TS-00378,2017-03-06,First,C190,Corporate,Australia,East,Office Supplies,Storage,P0142,31.5,4,0,7.05,0.2238
+TS-00379,2016-01-07,Second,C220,Corporate,France,South,Furniture,Tables,P0276,1079.95,5,0.2,-334.01,-0.3093
+TS-00380,2015-02-07,First,C149,Home Office,Australia,Central,Office Supplies,Binders,P0394,2143.21,9,0,602.25,0.281
+TS-00381,2017-04-23,Second,C058,Home Office,India,West,Furniture,Bookcases,P0069,1313.46,9,0.2,-178.77,-0.1361
+TS-00382,2016-08-09,First,C176,Corporate,France,West,Technology,Phones,P0388,1215.16,11,0,336.17,0.2766
+TS-00383,2016-11-18,Second,C011,Consumer,UK,East,Furniture,Furnishings,P0390,1367.93,10,0,75.13,0.0549
+TS-00384,2016-09-25,First,C233,Corporate,Japan,West,Furniture,Bookcases,P0199,576.96,11,0,1.59,0.0028
+TS-00385,2016-08-19,First,C146,Consumer,France,APAC,Office Supplies,Binders,P0193,791.29,12,0,189.81,0.2399
+TS-00386,2017-08-31,Second,C233,Home Office,UK,APAC,Office Supplies,Storage,P0265,2157.78,2,0,402.08,0.1863
+TS-00387,2016-04-11,First,C165,Corporate,India,South,Office Supplies,Storage,P0109,2131.47,1,0,397.3,0.1864
+TS-00388,2014-11-04,Second,C208,Corporate,Japan,EMEA,Furniture,Chairs,P0369,1727.18,2,0,126.65,0.0733
+TS-00389,2014-08-21,First,C152,Corporate,France,East,Office Supplies,Appliances,P0069,1426.08,11,0.15,142.18,0.0997
+TS-00390,2017-07-13,First,C104,Home Office,Germany,East,Technology,Phones,P0369,153.07,5,0,46.24,0.3021
+TS-00391,2017-09-17,First,C037,Consumer,France,South,Office Supplies,Binders,P0320,1463.53,8,0.2,124.52,0.0851
+TS-00392,2017-09-12,Standard,C097,Consumer,Australia,APAC,Technology,Machines,P0068,1651.71,8,0,632.1,0.3827
+TS-00393,2014-08-11,First,C010,Home Office,USA,EMEA,Furniture,Chairs,P0048,1648.8,3,0,177.11,0.1074
+TS-00394,2016-09-14,First,C108,Home Office,Japan,EMEA,Technology,Accessories,P0023,1989.5,11,0.15,520.6,0.2617
+TS-00395,2017-11-29,First,C148,Consumer,USA,South,Technology,Copiers,P0218,1899.14,7,0.1,266.46,0.1403
+TS-00396,2014-10-02,Second,C049,Consumer,Germany,Central,Office Supplies,Appliances,P0364,694.17,9,0.15,28.71,0.0414
+TS-00397,2014-01-15,Second,C167,Home Office,India,Central,Technology,Phones,P0134,912.57,4,0.1,173.43,0.19
+TS-00398,2017-01-02,Standard,C106,Corporate,Brazil,EMEA,Office Supplies,Labels,P0092,675.83,11,0.15,66.14,0.0979
+TS-00399,2016-01-29,First,C031,Corporate,UK,West,Technology,Copiers,P0229,1394.81,12,0.15,217.92,0.1562
+TS-00400,2017-12-03,Standard,C100,Consumer,Germany,EMEA,Furniture,Bookcases,P0047,973.33,6,0,-36.86,-0.0379
+TS-00401,2014-10-25,Second,C239,Corporate,Australia,Central,Office Supplies,Labels,P0315,172.51,4,0.1,24.52,0.1421
+TS-00402,2017-09-05,Second,C003,Home Office,UK,EMEA,Technology,Machines,P0337,156.76,3,0.2,19.86,0.1267
+TS-00403,2016-11-27,Second,C062,Consumer,Germany,EMEA,Office Supplies,Paper,P0081,1235.1,12,0,202.44,0.1639
+TS-00404,2014-06-27,First,C004,Corporate,USA,APAC,Office Supplies,Appliances,P0047,960.44,10,0,163.68,0.1704
+TS-00405,2017-01-30,Second,C148,Home Office,Germany,West,Office Supplies,Labels,P0134,846.99,5,0,164.47,0.1942
+TS-00406,2014-12-25,Standard,C206,Consumer,India,EMEA,Office Supplies,Labels,P0276,192.28,5,0.1,21.08,0.1096
+TS-00407,2017-03-23,Second,C230,Corporate,Germany,EMEA,Office Supplies,Appliances,P0247,1171.04,4,0.1,215.21,0.1838
+TS-00408,2014-08-27,Second,C106,Corporate,Japan,APAC,Office Supplies,Binders,P0265,1897.0,4,0,391.99,0.2066
+TS-00409,2017-01-02,Second,C091,Consumer,UK,West,Furniture,Tables,P0294,241.36,11,0.2,-89.19,-0.3695
+TS-00410,2015-07-06,Second,C053,Corporate,UK,APAC,Furniture,Chairs,P0104,495.21,12,0,24.49,0.0495
+TS-00411,2015-05-27,First,C011,Consumer,Brazil,Central,Technology,Machines,P0191,305.31,2,0.2,17.05,0.0558
+TS-00412,2017-06-25,Second,C057,Home Office,France,West,Office Supplies,Appliances,P0028,1188.12,9,0,195.16,0.1643
+TS-00413,2016-12-12,First,C118,Home Office,Japan,Central,Office Supplies,Appliances,P0353,1215.89,7,0,237.81,0.1956
+TS-00414,2014-01-18,Standard,C141,Corporate,India,EMEA,Furniture,Chairs,P0122,259.78,6,0,17.33,0.0667
+TS-00415,2015-07-06,Second,C219,Corporate,Australia,West,Office Supplies,Labels,P0144,457.71,7,0,67.3,0.147
+TS-00416,2016-07-12,Standard,C143,Home Office,Australia,APAC,Furniture,Chairs,P0196,563.99,2,0,56.77,0.1007
+TS-00417,2015-02-06,First,C137,Corporate,Japan,Central,Furniture,Chairs,P0250,440.33,8,0,69.24,0.1572
+TS-00418,2015-09-07,Standard,C056,Home Office,India,Central,Office Supplies,Labels,P0244,968.2,12,0,210.38,0.2173
+TS-00419,2017-07-13,Second,C223,Home Office,UK,West,Furniture,Furnishings,P0296,638.25,6,0,19.96,0.0313
+TS-00420,2017-03-25,First,C115,Corporate,USA,West,Technology,Accessories,P0196,793.71,9,0.2,129.18,0.1628
+TS-00421,2017-06-10,Second,C218,Home Office,USA,East,Office Supplies,Appliances,P0041,2086.45,11,0.1,144.61,0.0693
+TS-00422,2014-11-28,First,C166,Corporate,Australia,West,Office Supplies,Paper,P0139,1574.17,12,0,397.43,0.2525
+TS-00423,2016-06-30,Second,C191,Home Office,USA,South,Office Supplies,Labels,P0108,1005.29,3,0,247.15,0.2458
+TS-00424,2014-12-08,Standard,C198,Consumer,Australia,Central,Office Supplies,Binders,P0269,2249.57,8,0,553.08,0.2459
+TS-00425,2014-06-20,First,C033,Home Office,France,East,Furniture,Tables,P0270,220.66,7,0.3,-94.74,-0.4293
+TS-00426,2014-12-16,Second,C223,Home Office,India,West,Furniture,Bookcases,P0281,2067.68,6,0.2,-163.6,-0.0791
+TS-00427,2016-06-30,Second,C233,Home Office,Japan,EMEA,Furniture,Chairs,P0247,1106.57,12,0.15,-161.17,-0.1456
+TS-00428,2017-01-10,Second,C003,Corporate,Germany,West,Furniture,Bookcases,P0268,890.56,5,0,44.09,0.0495
+TS-00429,2014-10-07,Second,C153,Corporate,UK,EMEA,Office Supplies,Storage,P0004,39.79,8,0.2,0.55,0.0138
+TS-00430,2017-01-27,First,C189,Corporate,Australia,EMEA,Office Supplies,Paper,P0194,1060.31,4,0,319.26,0.3011
+TS-00431,2015-03-28,Second,C106,Corporate,UK,APAC,Office Supplies,Binders,P0036,590.16,10,0,119.32,0.2022
+TS-00432,2015-01-09,Standard,C083,Consumer,Germany,APAC,Furniture,Tables,P0078,1103.72,8,0.5,-584.46,-0.5295
+TS-00433,2014-04-12,Standard,C004,Consumer,Brazil,Central,Technology,Phones,P0112,691.43,3,0.2,79.36,0.1148
+TS-00434,2015-12-02,Standard,C216,Corporate,France,West,Office Supplies,Storage,P0029,1123.57,1,0.1,105.59,0.094
+TS-00435,2015-06-30,First,C064,Home Office,Australia,South,Office Supplies,Binders,P0395,452.22,5,0.15,43.88,0.097
+TS-00436,2016-06-26,Second,C100,Consumer,India,South,Furniture,Bookcases,P0166,1770.07,2,0,66.41,0.0375
+TS-00437,2014-11-21,Standard,C222,Home Office,UK,EMEA,Technology,Phones,P0058,1259.8,5,0.2,124.15,0.0985
+TS-00438,2015-04-29,Second,C203,Corporate,UK,Central,Technology,Copiers,P0005,418.32,5,0,114.85,0.2746
+TS-00439,2014-03-28,First,C087,Home Office,Germany,EMEA,Technology,Copiers,P0031,388.88,2,0,121.33,0.312
+TS-00440,2015-12-30,Standard,C082,Home Office,Japan,EMEA,Technology,Accessories,P0225,1903.69,3,0.2,263.3,0.1383
+TS-00441,2015-01-31,First,C179,Corporate,Brazil,APAC,Furniture,Furnishings,P0098,340.66,1,0.2,-46.75,-0.1372
+TS-00442,2017-03-06,First,C040,Corporate,Brazil,APAC,Furniture,Tables,P0152,1134.78,10,0.2,-455.75,-0.4016
+TS-00443,2015-06-24,First,C220,Corporate,Japan,Central,Technology,Machines,P0398,1866.68,9,0.15,288.19,0.1544
+TS-00444,2017-06-24,First,C175,Home Office,Brazil,Central,Furniture,Tables,P0393,1586.73,9,0.3,-845.75,-0.533
+TS-00445,2017-02-03,Standard,C224,Corporate,Germany,South,Furniture,Tables,P0104,1545.35,2,0.2,-350.16,-0.2266
+TS-00446,2014-08-08,First,C160,Consumer,India,Central,Office Supplies,Paper,P0026,1379.01,7,0.2,99.3,0.072
+TS-00447,2016-01-21,First,C191,Consumer,Australia,East,Furniture,Bookcases,P0189,1580.68,2,0.2,-180.87,-0.1144
+TS-00448,2017-12-21,First,C025,Home Office,USA,Central,Furniture,Tables,P0372,1767.63,5,0.3,-789.77,-0.4468
+TS-00449,2015-04-19,First,C028,Consumer,Japan,East,Technology,Copiers,P0346,1272.34,4,0,305.81,0.2404
+TS-00450,2016-07-28,First,C087,Consumer,France,East,Technology,Copiers,P0274,1906.06,9,0.15,270.78,0.1421
+TS-00451,2017-05-13,First,C083,Corporate,UK,EMEA,Office Supplies,Storage,P0289,2379.68,6,0.1,165.75,0.0697
+TS-00452,2017-01-22,Second,C001,Home Office,Germany,APAC,Furniture,Furnishings,P0146,624.73,8,0.2,-51.81,-0.0829
+TS-00453,2017-05-05,First,C211,Corporate,India,Central,Furniture,Chairs,P0284,734.79,4,0,48.83,0.0665
+TS-00454,2016-11-13,Second,C094,Consumer,UK,Central,Technology,Accessories,P0120,1115.68,3,0,325.5,0.2918
+TS-00455,2015-06-09,Standard,C125,Home Office,USA,South,Office Supplies,Binders,P0305,1374.37,4,0,282.21,0.2053
+TS-00456,2017-08-08,Second,C226,Home Office,Australia,EMEA,Office Supplies,Binders,P0214,928.08,1,0.1,39.43,0.0425
+TS-00457,2014-09-04,Second,C129,Home Office,UK,APAC,Furniture,Bookcases,P0079,930.32,5,0,30.5,0.0328
+TS-00458,2014-04-14,Second,C075,Corporate,Australia,EMEA,Technology,Copiers,P0076,1389.11,2,0,497.97,0.3585
+TS-00459,2014-09-28,Second,C199,Corporate,France,EMEA,Office Supplies,Binders,P0391,1793.85,9,0.15,145.35,0.081
+TS-00460,2014-10-04,First,C158,Consumer,UK,South,Office Supplies,Labels,P0125,960.86,10,0,259.68,0.2703
+TS-00461,2014-05-27,Second,C049,Corporate,Japan,APAC,Office Supplies,Appliances,P0177,2219.45,2,0,433.29,0.1952
+TS-00462,2017-05-01,First,C038,Corporate,Brazil,East,Technology,Phones,P0023,2370.61,10,0.2,174.8,0.0737
+TS-00463,2015-04-24,Second,C004,Consumer,Japan,APAC,Furniture,Tables,P0356,2049.58,2,0.3,-658.98,-0.3215
+TS-00464,2014-08-16,Standard,C140,Corporate,India,Central,Office Supplies,Appliances,P0281,809.87,12,0,148.98,0.184
+TS-00465,2016-09-16,Standard,C203,Home Office,India,APAC,Technology,Accessories,P0028,1610.46,7,0,482.17,0.2994
+TS-00466,2016-08-10,Standard,C005,Consumer,India,South,Technology,Phones,P0333,1591.69,11,0.1,362.26,0.2276
+TS-00467,2016-03-02,Standard,C051,Home Office,Brazil,APAC,Furniture,Furnishings,P0288,257.06,6,0.2,-20.25,-0.0788
+TS-00468,2017-12-30,First,C041,Consumer,Germany,EMEA,Furniture,Bookcases,P0178,745.73,8,0.15,-90.03,-0.1207
+TS-00469,2017-11-02,Second,C228,Home Office,Germany,West,Office Supplies,Storage,P0285,582.17,9,0,143.55,0.2466
+TS-00470,2015-07-28,First,C174,Corporate,UK,South,Furniture,Chairs,P0214,1583.5,2,0.15,-221.48,-0.1399
+TS-00471,2015-05-08,Standard,C149,Corporate,UK,West,Technology,Accessories,P0071,2185.17,6,0.2,190.46,0.0872
+TS-00472,2015-09-25,Second,C018,Corporate,USA,East,Technology,Accessories,P0095,1581.83,10,0,460.43,0.2911
+TS-00473,2015-10-13,First,C239,Corporate,India,South,Furniture,Bookcases,P0078,2307.65,5,0.2,-282.83,-0.1226
+TS-00474,2015-01-20,First,C146,Consumer,UK,Central,Furniture,Chairs,P0306,1834.63,10,0,-60.21,-0.0328
+TS-00475,2015-04-21,First,C167,Corporate,Japan,Central,Furniture,Bookcases,P0095,1657.78,8,0,-13.45,-0.0081
+TS-00476,2016-03-04,Standard,C237,Consumer,India,East,Office Supplies,Appliances,P0212,479.96,1,0.15,40.32,0.084
+TS-00477,2015-04-01,Standard,C110,Consumer,Australia,Central,Technology,Accessories,P0398,441.45,8,0.2,36.11,0.0818
+TS-00478,2014-03-27,First,C028,Home Office,Brazil,West,Technology,Copiers,P0234,958.08,12,0,198.48,0.2072
+TS-00479,2014-03-28,Second,C199,Home Office,India,Central,Furniture,Furnishings,P0237,1347.33,9,0,107.59,0.0799
+TS-00480,2014-12-07,First,C116,Home Office,USA,Central,Office Supplies,Storage,P0370,1662.09,3,0.2,149.6,0.09
+TS-00481,2016-10-22,Second,C152,Home Office,UK,APAC,Furniture,Chairs,P0233,1320.45,7,0.15,-105.64,-0.08
+TS-00482,2014-07-04,Standard,C030,Home Office,Brazil,APAC,Office Supplies,Storage,P0325,2179.05,3,0,501.3,0.2301
+TS-00483,2016-01-14,Standard,C234,Home Office,Japan,EMEA,Furniture,Furnishings,P0290,1476.73,3,0.15,-131.78,-0.0892
+TS-00484,2017-09-12,Second,C080,Consumer,Brazil,East,Furniture,Chairs,P0148,1850.59,1,0.15,-147.42,-0.0797
+TS-00485,2017-07-06,First,C207,Consumer,Germany,East,Furniture,Bookcases,P0312,28.41,5,0,-1.0,-0.0352
+TS-00486,2016-10-07,Standard,C154,Home Office,Germany,APAC,Furniture,Chairs,P0126,1152.19,7,0.2,-109.15,-0.0947
+TS-00487,2017-01-25,Second,C010,Home Office,France,EMEA,Office Supplies,Labels,P0017,1971.89,4,0,447.03,0.2267
+TS-00488,2017-09-28,Standard,C173,Corporate,India,Central,Technology,Machines,P0313,136.69,7,0,43.12,0.3155
+TS-00489,2017-09-15,Second,C210,Corporate,USA,APAC,Technology,Accessories,P0389,1397.94,1,0,426.54,0.3051
+TS-00490,2016-05-25,Second,C135,Corporate,Australia,South,Technology,Phones,P0269,340.22,12,0,87.15,0.2562
+TS-00491,2015-03-06,First,C074,Home Office,Australia,Central,Technology,Accessories,P0312,280.14,12,0,62.76,0.224
+TS-00492,2015-10-11,First,C187,Home Office,Brazil,EMEA,Office Supplies,Labels,P0253,862.17,3,0.2,41.23,0.0478
+TS-00493,2015-01-04,Standard,C189,Home Office,UK,West,Technology,Accessories,P0316,2350.63,1,0,868.04,0.3693
+TS-00494,2016-04-29,Standard,C164,Corporate,UK,West,Office Supplies,Binders,P0354,1353.79,11,0,312.08,0.2305
+TS-00495,2015-07-31,Second,C186,Corporate,Germany,West,Office Supplies,Binders,P0090,1225.92,6,0,311.37,0.254
+TS-00496,2015-02-02,Second,C040,Home Office,Brazil,South,Office Supplies,Storage,P0275,2200.47,1,0,549.07,0.2495
+TS-00497,2015-11-18,First,C176,Home Office,Japan,Central,Office Supplies,Appliances,P0182,2007.55,5,0.1,242.63,0.1209
+TS-00498,2014-05-16,Standard,C153,Consumer,USA,West,Furniture,Tables,P0385,2361.01,11,0.5,-1448.01,-0.6133
+TS-00499,2015-09-24,Second,C056,Home Office,India,Central,Technology,Machines,P0090,666.16,2,0.2,102.93,0.1545
+TS-00500,2014-08-18,First,C040,Consumer,UK,Central,Office Supplies,Binders,P0175,1076.18,1,0.2,6.85,0.0064
+TS-00501,2016-09-17,Second,C183,Corporate,USA,East,Technology,Machines,P0003,1851.37,2,0,562.43,0.3038
+TS-00502,2015-09-29,Standard,C148,Corporate,India,South,Furniture,Bookcases,P0328,2136.26,2,0,156.18,0.0731
+TS-00503,2015-03-06,Standard,C071,Consumer,USA,West,Office Supplies,Paper,P0008,678.43,6,0.2,14.27,0.021
+TS-00504,2017-06-29,Standard,C181,Consumer,India,EMEA,Technology,Phones,P0294,853.76,6,0,226.16,0.2649
+TS-00505,2015-05-17,First,C013,Corporate,USA,EMEA,Furniture,Bookcases,P0197,2143.54,9,0.2,-232.54,-0.1085
+TS-00506,2014-04-21,First,C092,Corporate,India,East,Furniture,Furnishings,P0171,1697.13,10,0.2,-197.21,-0.1162
+TS-00507,2015-02-10,First,C182,Corporate,Brazil,EMEA,Technology,Phones,P0241,333.67,12,0.2,51.82,0.1553
+TS-00508,2015-04-20,First,C235,Home Office,Japan,West,Furniture,Chairs,P0167,2192.61,7,0,185.79,0.0847
+TS-00509,2016-07-17,Second,C155,Consumer,France,South,Office Supplies,Binders,P0261,288.67,8,0.2,18.2,0.063
+TS-00510,2014-07-30,Second,C152,Corporate,Australia,EMEA,Office Supplies,Binders,P0123,1565.69,5,0.2,10.07,0.0064
+TS-00511,2017-06-25,Second,C140,Corporate,UK,South,Furniture,Chairs,P0089,177.22,4,0.15,-11.26,-0.0635
+TS-00512,2017-09-19,First,C153,Home Office,Brazil,APAC,Technology,Phones,P0167,1386.57,8,0,343.56,0.2478
+TS-00513,2017-02-10,Second,C084,Consumer,Brazil,West,Furniture,Furnishings,P0331,2295.0,2,0,76.76,0.0334
+TS-00514,2017-09-14,Standard,C170,Consumer,France,East,Furniture,Bookcases,P0232,2131.68,11,0,-4.05,-0.0019
+TS-00515,2016-12-24,First,C078,Home Office,Australia,EMEA,Office Supplies,Appliances,P0368,1084.24,4,0.1,111.31,0.1027
+TS-00516,2015-12-07,Standard,C095,Home Office,Germany,EMEA,Furniture,Bookcases,P0001,981.99,3,0,142.01,0.1446
+TS-00517,2017-12-11,Second,C183,Consumer,Australia,West,Technology,Machines,P0208,2080.32,4,0.15,312.45,0.1502
+TS-00518,2016-02-21,First,C099,Consumer,Japan,APAC,Office Supplies,Labels,P0214,432.72,3,0,74.5,0.1722
+TS-00519,2014-11-12,Second,C035,Consumer,USA,Central,Office Supplies,Paper,P0071,190.76,1,0,39.99,0.2096
+TS-00520,2017-08-08,Second,C131,Home Office,Australia,EMEA,Office Supplies,Appliances,P0283,2234.14,10,0,364.59,0.1632
+TS-00521,2016-07-10,First,C069,Consumer,Australia,East,Office Supplies,Storage,P0280,1030.96,1,0.2,62.89,0.061
+TS-00522,2017-03-26,First,C124,Consumer,USA,EMEA,Office Supplies,Binders,P0073,1170.18,6,0,222.14,0.1898
+TS-00523,2016-12-14,First,C172,Home Office,USA,Central,Office Supplies,Appliances,P0351,1265.59,10,0,281.11,0.2221
+TS-00524,2017-07-21,Second,C117,Home Office,Brazil,Central,Technology,Machines,P0294,2170.53,9,0,804.27,0.3705
+TS-00525,2015-11-10,Standard,C162,Corporate,Brazil,West,Office Supplies,Storage,P0297,418.67,12,0,88.22,0.2107
+TS-00526,2014-12-13,Second,C125,Home Office,USA,West,Technology,Phones,P0065,1945.17,10,0,459.59,0.2363
+TS-00527,2016-11-01,First,C190,Corporate,France,East,Furniture,Tables,P0338,1485.6,5,0.2,-510.54,-0.3437
+TS-00528,2016-07-03,Second,C022,Corporate,France,APAC,Office Supplies,Paper,P0305,582.15,3,0,88.52,0.1521
+TS-00529,2014-11-12,Second,C014,Corporate,India,East,Office Supplies,Appliances,P0387,1592.39,12,0,381.89,0.2398
+TS-00530,2014-08-26,Second,C175,Corporate,Australia,South,Furniture,Chairs,P0243,1153.43,8,0,160.28,0.139
+TS-00531,2015-06-22,First,C011,Consumer,USA,West,Furniture,Furnishings,P0273,2226.79,8,0.15,-290.56,-0.1305
+TS-00532,2017-07-29,Second,C206,Home Office,USA,APAC,Office Supplies,Appliances,P0131,2062.89,6,0,216.46,0.1049
+TS-00533,2017-09-02,Standard,C081,Corporate,Germany,APAC,Technology,Copiers,P0345,1802.84,12,0,406.26,0.2253
+TS-00534,2014-01-18,Second,C057,Corporate,India,Central,Furniture,Bookcases,P0129,1270.13,11,0.2,-164.37,-0.1294
+TS-00535,2015-01-31,First,C031,Home Office,USA,Central,Furniture,Bookcases,P0310,155.38,10,0,19.87,0.1279
+TS-00536,2014-09-24,Second,C170,Consumer,USA,Central,Office Supplies,Labels,P0328,1675.66,5,0,332.08,0.1982
+TS-00537,2016-07-17,Standard,C098,Home Office,Australia,APAC,Office Supplies,Appliances,P0171,1852.32,6,0,426.59,0.2303
+TS-00538,2014-05-04,Standard,C166,Consumer,Brazil,South,Office Supplies,Storage,P0056,185.17,4,0.15,18.83,0.1017
+TS-00539,2014-10-22,First,C187,Consumer,India,EMEA,Technology,Copiers,P0398,1551.14,8,0,489.39,0.3155
+TS-00540,2016-07-02,Second,C039,Consumer,Japan,APAC,Furniture,Furnishings,P0201,1544.0,1,0.15,-97.64,-0.0632
+TS-00541,2017-03-22,First,C210,Corporate,Brazil,South,Furniture,Furnishings,P0063,981.31,12,0,55.01,0.0561
+TS-00542,2017-03-07,Second,C137,Corporate,Japan,APAC,Technology,Machines,P0042,740.73,1,0,221.47,0.299
+TS-00543,2016-07-30,Standard,C162,Consumer,Japan,EMEA,Office Supplies,Paper,P0250,113.61,7,0,23.29,0.205
+TS-00544,2014-06-23,First,C152,Home Office,UK,East,Technology,Copiers,P0251,353.06,4,0,122.65,0.3474
+TS-00545,2016-03-07,First,C011,Corporate,Australia,EMEA,Furniture,Tables,P0061,2316.59,8,0.2,-843.58,-0.3641
+TS-00546,2015-03-10,Standard,C010,Home Office,France,EMEA,Technology,Copiers,P0251,374.51,10,0,126.75,0.3384
+TS-00547,2017-09-01,Second,C211,Home Office,USA,Central,Furniture,Furnishings,P0234,597.58,11,0,77.97,0.1305
+TS-00548,2017-06-05,Standard,C206,Consumer,UK,Central,Furniture,Bookcases,P0219,1203.2,10,0,79.87,0.0664
+TS-00549,2015-11-22,Standard,C196,Corporate,Germany,Central,Technology,Copiers,P0304,2342.53,10,0,571.06,0.2438
+TS-00550,2014-12-22,First,C095,Consumer,France,West,Office Supplies,Binders,P0225,356.14,7,0,119.82,0.3364
+TS-00551,2015-05-14,Second,C021,Consumer,Germany,Central,Technology,Phones,P0004,1902.7,11,0.15,316.87,0.1665
+TS-00552,2015-01-03,Standard,C164,Corporate,India,APAC,Furniture,Tables,P0268,1941.64,8,0.3,-851.88,-0.4387
+TS-00553,2016-07-11,Standard,C161,Consumer,India,EMEA,Office Supplies,Paper,P0179,1666.18,10,0,343.1,0.2059
+TS-00554,2016-05-07,First,C130,Consumer,UK,Central,Furniture,Chairs,P0238,2368.12,2,0.1,-230.54,-0.0974
+TS-00555,2017-07-06,Standard,C014,Corporate,Japan,Central,Technology,Accessories,P0146,481.05,3,0.2,43.54,0.0905
+TS-00556,2015-03-06,Standard,C190,Corporate,Germany,EMEA,Office Supplies,Storage,P0276,1936.27,8,0,426.87,0.2205
+TS-00557,2014-12-27,Standard,C192,Corporate,Japan,EMEA,Furniture,Bookcases,P0118,296.23,4,0.2,-46.53,-0.1571
+TS-00558,2014-08-14,Standard,C019,Consumer,Brazil,East,Office Supplies,Paper,P0300,1775.84,4,0.15,107.56,0.0606
+TS-00559,2016-09-19,First,C050,Consumer,Japan,East,Furniture,Furnishings,P0139,2228.37,8,0,87.86,0.0394
+TS-00560,2015-02-19,Standard,C219,Consumer,Brazil,APAC,Office Supplies,Paper,P0235,1373.42,5,0,326.34,0.2376
+TS-00561,2016-05-06,Second,C221,Consumer,UK,West,Furniture,Tables,P0303,1456.65,11,0.3,-503.41,-0.3456
+TS-00562,2016-08-27,Second,C112,Consumer,UK,APAC,Office Supplies,Storage,P0303,1038.9,4,0,281.52,0.271
+TS-00563,2014-11-02,First,C211,Corporate,USA,Central,Technology,Phones,P0232,115.34,8,0,29.44,0.2552
+TS-00564,2016-10-11,Standard,C092,Home Office,India,Central,Furniture,Bookcases,P0123,1669.72,7,0,137.81,0.0825
+TS-00565,2017-08-19,Standard,C117,Corporate,Brazil,APAC,Furniture,Bookcases,P0396,745.51,12,0.2,-50.68,-0.068
+TS-00566,2014-10-11,First,C019,Consumer,Australia,West,Technology,Copiers,P0354,1511.81,12,0,355.9,0.2354
+TS-00567,2015-11-13,Second,C189,Corporate,Germany,South,Technology,Phones,P0264,1811.87,12,0,552.29,0.3048
+TS-00568,2017-10-13,Second,C094,Consumer,France,South,Office Supplies,Binders,P0332,890.11,10,0,178.05,0.2
+TS-00569,2017-02-18,Second,C189,Home Office,UK,APAC,Technology,Phones,P0386,1861.11,3,0.1,394.09,0.2117
+TS-00570,2015-04-07,Standard,C096,Corporate,Japan,EMEA,Office Supplies,Storage,P0232,1638.94,5,0,400.7,0.2445
+TS-00571,2016-09-22,First,C178,Corporate,USA,APAC,Technology,Phones,P0097,1285.93,9,0,326.95,0.2543
+TS-00572,2016-07-26,Standard,C071,Corporate,USA,East,Furniture,Bookcases,P0357,706.33,2,0,52.44,0.0742
+TS-00573,2014-10-31,Standard,C122,Consumer,Japan,EMEA,Office Supplies,Paper,P0216,2286.01,1,0,353.07,0.1544
+TS-00574,2016-06-28,Second,C149,Corporate,Japan,East,Technology,Phones,P0336,169.82,4,0.1,42.1,0.2479
+TS-00575,2017-08-16,Second,C044,Home Office,India,APAC,Office Supplies,Appliances,P0117,1678.54,9,0.2,-37.73,-0.0225
+TS-00576,2016-09-18,First,C237,Consumer,France,East,Office Supplies,Storage,P0365,860.43,8,0,203.82,0.2369
+TS-00577,2017-01-01,Second,C148,Consumer,France,APAC,Office Supplies,Paper,P0226,1669.01,11,0,389.2,0.2332
+TS-00578,2015-06-18,Second,C038,Consumer,Japan,EMEA,Office Supplies,Paper,P0230,1702.98,11,0.1,257.42,0.1512
+TS-00579,2017-01-10,First,C140,Consumer,Japan,Central,Furniture,Tables,P0332,982.86,8,0.5,-573.81,-0.5838
+TS-00580,2017-12-15,Second,C177,Corporate,USA,EMEA,Office Supplies,Appliances,P0375,1607.19,10,0.2,43.78,0.0272
+TS-00581,2016-09-07,Second,C024,Home Office,Japan,EMEA,Furniture,Chairs,P0029,298.17,1,0.15,-30.14,-0.1011
+TS-00582,2017-05-30,Standard,C022,Home Office,Brazil,EMEA,Technology,Accessories,P0347,548.7,5,0,151.58,0.2763
+TS-00583,2017-10-07,Standard,C184,Consumer,Australia,South,Furniture,Furnishings,P0190,776.26,10,0,77.4,0.0997
+TS-00584,2016-03-01,Standard,C187,Corporate,Brazil,West,Office Supplies,Binders,P0380,856.22,8,0,166.32,0.1942
+TS-00585,2016-05-01,Standard,C037,Consumer,UK,APAC,Office Supplies,Storage,P0156,2329.46,7,0.15,297.09,0.1275
+TS-00586,2016-08-30,Second,C164,Consumer,India,EMEA,Technology,Machines,P0213,1819.55,2,0,638.9,0.3511
+TS-00587,2014-12-25,First,C126,Home Office,Germany,EMEA,Technology,Copiers,P0155,1817.48,3,0,580.12,0.3192
+TS-00588,2017-04-13,Standard,C068,Home Office,India,APAC,Office Supplies,Appliances,P0328,1123.02,1,0,297.74,0.2651
+TS-00589,2017-07-27,Standard,C008,Home Office,USA,APAC,Office Supplies,Binders,P0392,2144.59,7,0,308.4,0.1438
+TS-00590,2015-07-22,Second,C161,Home Office,Brazil,APAC,Office Supplies,Binders,P0356,880.99,8,0.15,78.31,0.0889
+TS-00591,2014-09-02,Second,C225,Home Office,France,EMEA,Office Supplies,Labels,P0183,61.76,5,0,12.07,0.1954
+TS-00592,2014-12-01,Second,C136,Corporate,USA,South,Furniture,Tables,P0264,1534.27,6,0.4,-818.99,-0.5338
+TS-00593,2015-02-01,First,C205,Consumer,India,EMEA,Technology,Accessories,P0139,1811.26,9,0.1,498.34,0.2751
+TS-00594,2017-11-04,Standard,C133,Consumer,India,EMEA,Technology,Machines,P0191,1400.51,3,0,325.95,0.2327
+TS-00595,2016-09-20,First,C158,Consumer,USA,Central,Office Supplies,Storage,P0214,538.55,9,0,141.99,0.2637
+TS-00596,2016-08-01,Standard,C210,Consumer,Brazil,Central,Furniture,Bookcases,P0306,1161.25,5,0.1,-124.94,-0.1076
+TS-00597,2016-12-07,First,C059,Home Office,India,West,Office Supplies,Paper,P0065,88.45,2,0,24.16,0.2731
+TS-00598,2015-03-06,Standard,C199,Corporate,Brazil,APAC,Furniture,Bookcases,P0388,1836.0,2,0,212.39,0.1157
+TS-00599,2016-06-02,Standard,C017,Consumer,India,Central,Furniture,Chairs,P0342,1907.47,9,0,-90.22,-0.0473
+TS-00600,2014-01-22,First,C090,Home Office,Germany,East,Furniture,Bookcases,P0047,1418.5,4,0,115.05,0.0811
+TS-00601,2014-10-26,First,C196,Home Office,Germany,West,Technology,Machines,P0271,858.24,9,0,241.33,0.2812
+TS-00602,2015-03-21,First,C026,Corporate,UK,East,Technology,Accessories,P0259,2165.95,9,0,648.53,0.2994
+TS-00603,2017-12-20,Second,C109,Home Office,UK,EMEA,Office Supplies,Storage,P0264,460.6,11,0,110.41,0.2397
+TS-00604,2015-04-12,Second,C196,Corporate,Japan,Central,Office Supplies,Binders,P0361,1128.85,9,0,296.28,0.2625
+TS-00605,2015-08-14,First,C216,Consumer,Brazil,West,Technology,Phones,P0116,1195.04,7,0,264.52,0.2213
+TS-00606,2017-02-08,Standard,C004,Corporate,Brazil,East,Office Supplies,Storage,P0345,2059.12,8,0.1,312.6,0.1518
+TS-00607,2014-08-04,Standard,C190,Home Office,France,APAC,Office Supplies,Appliances,P0034,1630.11,2,0,259.46,0.1592
+TS-00608,2016-01-15,Second,C186,Consumer,Brazil,EMEA,Furniture,Tables,P0143,2028.79,7,0.3,-776.42,-0.3827
+TS-00609,2017-04-06,Standard,C197,Home Office,Brazil,South,Technology,Machines,P0056,867.51,11,0.15,194.89,0.2247
+TS-00610,2014-09-08,Standard,C189,Corporate,Germany,East,Office Supplies,Appliances,P0035,1515.52,3,0,326.31,0.2153
+TS-00611,2016-10-17,Standard,C170,Consumer,Brazil,South,Technology,Phones,P0239,1458.91,6,0,404.51,0.2773
+TS-00612,2015-02-18,Standard,C111,Corporate,USA,EMEA,Office Supplies,Appliances,P0197,642.76,6,0,183.87,0.2861
+TS-00613,2016-07-10,Second,C035,Corporate,India,South,Office Supplies,Appliances,P0367,105.64,3,0,25.61,0.2424
+TS-00614,2016-03-07,Second,C144,Home Office,France,APAC,Office Supplies,Binders,P0260,1187.52,9,0.2,23.94,0.0202
+TS-00615,2014-04-25,Standard,C008,Corporate,Germany,EMEA,Office Supplies,Storage,P0066,2330.67,10,0.1,312.84,0.1342
+TS-00616,2016-01-21,Second,C092,Consumer,Australia,APAC,Office Supplies,Labels,P0180,832.19,2,0.15,36.88,0.0443
+TS-00617,2014-04-26,Second,C030,Consumer,Japan,East,Technology,Accessories,P0087,1562.44,10,0,493.05,0.3156
+TS-00618,2014-02-10,Second,C006,Consumer,Brazil,South,Technology,Machines,P0302,1585.49,7,0.15,246.03,0.1552
+TS-00619,2014-02-15,Second,C128,Home Office,Japan,South,Office Supplies,Appliances,P0086,787.36,2,0.2,79.24,0.1006
+TS-00620,2017-06-13,Second,C068,Corporate,Germany,East,Office Supplies,Storage,P0153,1202.75,2,0,317.64,0.2641
+TS-00621,2017-03-20,First,C206,Home Office,Brazil,APAC,Office Supplies,Paper,P0219,2299.9,12,0,428.97,0.1865
+TS-00622,2015-03-06,First,C139,Home Office,Japan,West,Office Supplies,Binders,P0103,1221.04,5,0.15,77.16,0.0632
+TS-00623,2016-04-28,First,C221,Home Office,France,EMEA,Office Supplies,Storage,P0296,1098.68,9,0,298.31,0.2715
+TS-00624,2016-10-19,First,C187,Corporate,Germany,APAC,Furniture,Furnishings,P0268,1287.87,10,0.15,-158.2,-0.1228
+TS-00625,2015-02-15,Standard,C163,Consumer,UK,East,Office Supplies,Appliances,P0212,378.12,11,0,94.02,0.2487
+TS-00626,2015-07-01,Standard,C039,Corporate,UK,APAC,Office Supplies,Paper,P0015,1450.93,7,0,257.31,0.1773
+TS-00627,2015-05-18,Standard,C067,Corporate,India,EMEA,Office Supplies,Appliances,P0338,2379.28,7,0,551.65,0.2319
+TS-00628,2017-02-01,Second,C155,Home Office,India,South,Furniture,Bookcases,P0033,1881.72,1,0,184.6,0.0981
+TS-00629,2016-04-13,Standard,C134,Corporate,India,APAC,Office Supplies,Binders,P0255,2025.75,4,0,338.03,0.1669
+TS-00630,2014-07-04,First,C191,Corporate,UK,West,Furniture,Bookcases,P0217,2000.96,12,0.15,-200.9,-0.1004
+TS-00631,2015-03-23,Second,C137,Consumer,Japan,East,Furniture,Bookcases,P0359,2328.42,8,0.15,-178.83,-0.0768
+TS-00632,2014-08-20,Second,C122,Corporate,Japan,South,Office Supplies,Labels,P0158,1644.92,5,0,471.59,0.2867
+TS-00633,2014-02-13,First,C180,Home Office,Japan,APAC,Technology,Phones,P0351,1921.48,1,0,574.67,0.2991
+TS-00634,2014-09-07,Second,C024,Corporate,UK,South,Technology,Accessories,P0153,38.72,7,0,13.52,0.3492
+TS-00635,2015-03-07,Standard,C211,Home Office,Brazil,West,Furniture,Furnishings,P0242,2113.13,11,0.15,-137.81,-0.0652
+TS-00636,2016-04-25,Second,C108,Consumer,Japan,East,Office Supplies,Appliances,P0233,1682.39,9,0,304.85,0.1812
+TS-00637,2017-11-24,Second,C081,Home Office,USA,APAC,Furniture,Bookcases,P0057,457.3,8,0,42.71,0.0934
+TS-00638,2014-11-20,Second,C224,Home Office,France,APAC,Furniture,Chairs,P0134,996.55,6,0.2,-118.94,-0.1194
+TS-00639,2014-12-22,First,C058,Corporate,Germany,East,Technology,Machines,P0012,220.87,6,0,57.83,0.2618
+TS-00640,2017-02-17,Standard,C103,Consumer,Australia,South,Technology,Accessories,P0308,491.87,12,0,162.41,0.3302
+TS-00641,2015-06-17,Second,C212,Corporate,Brazil,East,Furniture,Bookcases,P0061,2274.44,2,0,112.63,0.0495
+TS-00642,2015-04-05,Standard,C111,Consumer,UK,West,Technology,Accessories,P0308,705.35,8,0.15,79.42,0.1126
+TS-00643,2015-03-18,First,C116,Corporate,UK,East,Office Supplies,Paper,P0190,992.29,3,0,208.64,0.2103
+TS-00644,2017-04-08,First,C055,Consumer,Australia,Central,Technology,Copiers,P0363,1135.94,6,0.15,230.28,0.2027
+TS-00645,2016-05-16,Second,C156,Consumer,Germany,Central,Technology,Machines,P0003,1345.66,1,0.1,351.5,0.2612
+TS-00646,2015-06-04,First,C046,Corporate,India,South,Technology,Copiers,P0087,1617.6,3,0,446.97,0.2763
+TS-00647,2016-10-28,Standard,C033,Corporate,Brazil,East,Office Supplies,Storage,P0144,233.36,12,0.15,23.49,0.1007
+TS-00648,2016-01-09,Second,C229,Corporate,France,EMEA,Office Supplies,Storage,P0162,1994.42,5,0.1,297.93,0.1494
+TS-00649,2016-10-03,First,C120,Consumer,Australia,East,Furniture,Furnishings,P0060,373.72,4,0,36.56,0.0978
+TS-00650,2016-10-10,Standard,C217,Corporate,France,APAC,Furniture,Furnishings,P0064,1354.83,8,0.2,-150.83,-0.1113
+TS-00651,2015-12-17,Standard,C150,Corporate,Germany,East,Furniture,Chairs,P0270,2007.19,12,0,-16.08,-0.008
+TS-00652,2017-03-14,Second,C007,Consumer,India,East,Furniture,Furnishings,P0349,1848.44,11,0,58.14,0.0315
+TS-00653,2017-10-25,First,C169,Corporate,Brazil,EMEA,Furniture,Furnishings,P0233,2231.37,2,0.1,-40.86,-0.0183
+TS-00654,2017-07-10,Second,C188,Home Office,France,Central,Office Supplies,Labels,P0109,804.04,1,0.2,45.76,0.0569
+TS-00655,2014-04-10,Standard,C198,Corporate,Australia,Central,Technology,Machines,P0046,1790.24,9,0.15,352.8,0.1971
+TS-00656,2014-02-12,Standard,C077,Corporate,Brazil,South,Furniture,Chairs,P0222,698.15,11,0,56.61,0.0811
+TS-00657,2015-09-28,Second,C069,Corporate,Australia,APAC,Technology,Accessories,P0047,248.75,6,0,48.79,0.1961
+TS-00658,2016-05-15,First,C088,Consumer,Brazil,South,Office Supplies,Labels,P0347,1521.03,2,0,344.94,0.2268
+TS-00659,2015-04-05,Second,C077,Corporate,France,EMEA,Technology,Accessories,P0066,1518.35,9,0,434.91,0.2864
+TS-00660,2017-11-02,Standard,C132,Home Office,USA,South,Office Supplies,Paper,P0262,723.25,1,0,196.64,0.2719
+TS-00661,2016-05-20,First,C005,Corporate,USA,APAC,Office Supplies,Binders,P0380,1734.34,5,0.1,224.37,0.1294
+TS-00662,2017-09-16,Second,C151,Consumer,Brazil,South,Office Supplies,Paper,P0388,127.72,7,0,30.73,0.2406
+TS-00663,2017-10-04,First,C067,Corporate,USA,West,Office Supplies,Labels,P0223,2320.79,3,0,586.89,0.2529
+TS-00664,2016-12-30,Second,C178,Corporate,Australia,Central,Furniture,Bookcases,P0337,51.66,11,0.2,-2.27,-0.0439
+TS-00665,2017-05-17,First,C102,Corporate,India,EMEA,Technology,Copiers,P0045,1955.26,10,0.1,319.11,0.1632
+TS-00666,2014-09-14,Standard,C054,Consumer,Brazil,Central,Furniture,Bookcases,P0333,1962.0,12,0,-117.01,-0.0596
+TS-00667,2014-10-25,Standard,C122,Corporate,Australia,APAC,Technology,Accessories,P0012,2062.49,9,0,770.24,0.3735
+TS-00668,2014-08-27,Standard,C221,Home Office,Brazil,APAC,Furniture,Chairs,P0300,1079.73,8,0.2,-81.93,-0.0759
+TS-00669,2015-05-12,First,C149,Home Office,India,South,Furniture,Tables,P0019,141.19,1,0.5,-72.52,-0.5136
+TS-00670,2016-09-25,Standard,C183,Home Office,Germany,EMEA,Office Supplies,Appliances,P0271,1744.58,11,0.2,48.0,0.0275
+TS-00671,2014-02-08,First,C166,Corporate,Japan,EMEA,Office Supplies,Labels,P0230,171.16,11,0.15,17.82,0.1041
+TS-00672,2017-11-29,Second,C060,Consumer,UK,West,Office Supplies,Binders,P0301,1748.38,8,0.1,199.32,0.114
+TS-00673,2017-11-03,First,C168,Home Office,Japan,APAC,Office Supplies,Labels,P0242,1134.95,5,0.15,200.44,0.1766
+TS-00674,2014-11-28,Standard,C045,Corporate,UK,APAC,Technology,Accessories,P0081,1803.23,11,0.2,173.76,0.0964
+TS-00675,2017-05-25,Second,C092,Corporate,France,South,Office Supplies,Binders,P0090,742.69,4,0,198.4,0.2671
+TS-00676,2016-10-28,First,C058,Corporate,Brazil,South,Furniture,Bookcases,P0133,291.25,4,0,17.41,0.0598
+TS-00677,2015-11-28,Second,C205,Home Office,Brazil,West,Office Supplies,Binders,P0387,2153.24,12,0,407.15,0.1891
+TS-00678,2014-08-16,Standard,C234,Home Office,Japan,Central,Furniture,Bookcases,P0081,1227.39,3,0,-61.4,-0.05
+TS-00679,2015-08-22,Standard,C032,Home Office,UK,South,Technology,Copiers,P0225,1763.47,2,0,481.09,0.2728
+TS-00680,2016-05-01,Second,C096,Corporate,Australia,West,Furniture,Chairs,P0185,702.48,3,0,16.84,0.024
+TS-00681,2017-07-13,Second,C230,Consumer,Brazil,EMEA,Technology,Accessories,P0265,1023.7,4,0,324.0,0.3165
+TS-00682,2017-10-29,Standard,C087,Corporate,Japan,East,Office Supplies,Binders,P0206,1852.96,12,0,316.97,0.1711
+TS-00683,2014-12-03,First,C183,Corporate,India,Central,Office Supplies,Binders,P0215,1591.22,11,0,372.53,0.2341
+TS-00684,2016-04-03,Second,C231,Home Office,France,APAC,Technology,Machines,P0359,766.59,6,0,222.37,0.2901
+TS-00685,2016-04-07,First,C104,Home Office,UK,EMEA,Office Supplies,Paper,P0155,1896.25,11,0.2,11.6,0.0061
+TS-00686,2014-06-22,Standard,C131,Corporate,India,APAC,Furniture,Tables,P0267,1730.94,3,0.3,-915.51,-0.5289
+TS-00687,2015-11-29,First,C109,Consumer,USA,Central,Technology,Accessories,P0375,2138.96,9,0,651.72,0.3047
+TS-00688,2014-05-03,Second,C077,Home Office,Germany,EMEA,Office Supplies,Storage,P0233,863.65,1,0,264.39,0.3061
+TS-00689,2015-11-26,Standard,C027,Corporate,Japan,West,Furniture,Chairs,P0265,697.19,12,0,32.45,0.0465
+TS-00690,2017-04-07,Standard,C016,Corporate,Australia,Central,Furniture,Tables,P0067,368.8,7,0.2,-147.17,-0.3991
+TS-00691,2016-09-02,First,C109,Consumer,Brazil,West,Furniture,Furnishings,P0353,1630.84,7,0.15,-47.36,-0.029
+TS-00692,2016-09-29,Standard,C181,Consumer,USA,East,Technology,Copiers,P0356,1223.77,8,0.2,88.46,0.0723
+TS-00693,2015-03-12,Second,C029,Consumer,USA,APAC,Office Supplies,Appliances,P0190,393.28,9,0.1,59.84,0.1522
+TS-00694,2017-03-16,Second,C076,Home Office,Brazil,East,Office Supplies,Binders,P0015,300.23,5,0.1,35.46,0.1181
+TS-00695,2014-10-20,Standard,C141,Consumer,Japan,West,Furniture,Furnishings,P0035,2135.96,4,0,180.22,0.0844
+TS-00696,2014-04-02,Second,C214,Home Office,France,West,Office Supplies,Appliances,P0391,1366.52,6,0.15,44.35,0.0325
+TS-00697,2014-10-11,First,C105,Corporate,Australia,APAC,Technology,Copiers,P0120,1088.8,12,0.1,293.18,0.2693
+TS-00698,2016-03-20,First,C023,Consumer,France,APAC,Office Supplies,Labels,P0363,2138.3,12,0,550.09,0.2573
+TS-00699,2014-02-20,First,C194,Home Office,Germany,APAC,Technology,Machines,P0292,314.6,9,0,102.11,0.3246
+TS-00700,2016-12-04,Standard,C071,Home Office,UK,Central,Furniture,Furnishings,P0126,306.27,9,0,38.27,0.125
+TS-00701,2017-12-16,Second,C112,Consumer,France,EMEA,Technology,Copiers,P0213,1464.31,7,0,268.9,0.1836
+TS-00702,2014-02-19,Second,C037,Corporate,France,West,Technology,Machines,P0131,236.64,2,0,72.47,0.3062
+TS-00703,2014-07-03,Second,C026,Corporate,Japan,APAC,Furniture,Tables,P0073,422.67,10,0.3,-174.52,-0.4129
+TS-00704,2016-04-25,Second,C131,Corporate,Australia,Central,Office Supplies,Storage,P0059,143.47,4,0,31.99,0.223
+TS-00705,2015-07-06,Standard,C069,Corporate,USA,EMEA,Furniture,Tables,P0127,988.84,8,0.5,-676.32,-0.684
+TS-00706,2017-02-10,Standard,C096,Corporate,France,EMEA,Technology,Accessories,P0126,988.06,2,0,215.05,0.2176
+TS-00707,2017-01-05,Standard,C239,Corporate,Brazil,Central,Office Supplies,Labels,P0140,22.38,8,0,4.54,0.2029
+TS-00708,2017-05-09,Standard,C042,Corporate,USA,APAC,Office Supplies,Appliances,P0154,526.35,9,0,102.73,0.1952
+TS-00709,2014-07-03,Second,C227,Consumer,Japan,APAC,Office Supplies,Binders,P0326,1344.42,5,0.15,133.68,0.0994
+TS-00710,2015-06-20,Standard,C118,Corporate,Japan,East,Technology,Copiers,P0009,1596.22,6,0.1,426.98,0.2675
+TS-00711,2017-11-17,First,C126,Home Office,Australia,South,Furniture,Bookcases,P0276,30.18,1,0,-0.93,-0.0308
+TS-00712,2014-06-16,First,C032,Home Office,Japan,Central,Technology,Phones,P0193,2144.32,11,0.2,375.51,0.1751
+TS-00713,2017-05-16,Standard,C057,Consumer,Germany,APAC,Office Supplies,Appliances,P0389,2361.43,2,0.2,41.36,0.0175
+TS-00714,2015-07-30,First,C057,Consumer,UK,Central,Technology,Machines,P0253,1962.75,11,0,635.54,0.3238
+TS-00715,2016-01-14,Standard,C223,Corporate,India,APAC,Furniture,Tables,P0292,1702.58,4,0.3,-611.27,-0.359
+TS-00716,2016-10-21,Standard,C151,Home Office,France,East,Office Supplies,Paper,P0382,1590.42,10,0,338.7,0.213
+TS-00717,2014-05-14,First,C174,Home Office,India,East,Furniture,Tables,P0349,2116.79,12,0.3,-897.04,-0.4238
+TS-00718,2017-02-21,Second,C111,Corporate,Australia,APAC,Office Supplies,Binders,P0141,1621.98,11,0,342.5,0.2112
+TS-00719,2014-09-07,First,C115,Corporate,Japan,West,Technology,Copiers,P0003,1251.07,1,0,509.3,0.4071
+TS-00720,2016-03-13,Standard,C235,Consumer,UK,EMEA,Furniture,Tables,P0101,1942.26,12,0.5,-1121.55,-0.5774
+TS-00721,2014-12-03,First,C240,Consumer,Japan,APAC,Office Supplies,Storage,P0129,1508.2,1,0.2,45.19,0.03
+TS-00722,2015-05-22,Standard,C199,Consumer,Brazil,West,Furniture,Furnishings,P0392,2001.39,6,0,129.23,0.0646
+TS-00723,2014-07-15,First,C017,Home Office,France,Central,Technology,Copiers,P0032,223.57,1,0,50.21,0.2246
+TS-00724,2016-06-24,Second,C218,Home Office,Australia,APAC,Furniture,Tables,P0206,1047.78,2,0.2,-279.58,-0.2668
+TS-00725,2014-07-16,Second,C226,Consumer,USA,EMEA,Technology,Copiers,P0174,1894.19,10,0,466.95,0.2465
+TS-00726,2017-08-26,Standard,C004,Corporate,USA,EMEA,Technology,Phones,P0304,801.1,4,0,253.24,0.3161
+TS-00727,2015-02-01,Standard,C036,Home Office,Germany,EMEA,Technology,Accessories,P0031,629.96,7,0.2,70.17,0.1114
+TS-00728,2014-09-19,First,C227,Corporate,France,EMEA,Office Supplies,Labels,P0076,2304.18,6,0,383.56,0.1665
+TS-00729,2016-08-19,First,C220,Corporate,Germany,West,Office Supplies,Labels,P0217,897.82,1,0,247.49,0.2757
+TS-00730,2015-12-06,First,C122,Home Office,Brazil,East,Furniture,Chairs,P0308,1888.93,6,0,152.93,0.081
+TS-00731,2017-11-19,Standard,C127,Home Office,UK,West,Office Supplies,Labels,P0002,1486.33,7,0.1,236.06,0.1588
+TS-00732,2017-08-01,First,C097,Corporate,UK,EMEA,Furniture,Chairs,P0205,527.27,8,0.1,8.9,0.0169
+TS-00733,2015-01-13,First,C234,Consumer,Japan,Central,Furniture,Tables,P0023,871.77,9,0.3,-382.09,-0.4383
+TS-00734,2014-03-02,Second,C217,Corporate,UK,East,Furniture,Chairs,P0092,541.09,5,0,49.68,0.0918
+TS-00735,2015-02-06,Standard,C087,Corporate,UK,Central,Furniture,Chairs,P0157,69.97,11,0,-0.26,-0.0037
+TS-00736,2016-07-23,Standard,C037,Corporate,France,APAC,Furniture,Tables,P0098,427.84,9,0.2,-119.51,-0.2793
+TS-00737,2015-01-28,First,C049,Home Office,India,West,Technology,Copiers,P0077,776.72,7,0,290.97,0.3746
+TS-00738,2015-11-03,Standard,C187,Home Office,USA,West,Furniture,Bookcases,P0241,2097.39,9,0.2,-336.43,-0.1604
+TS-00739,2017-09-20,Second,C183,Consumer,Japan,EMEA,Technology,Phones,P0270,943.72,11,0.1,145.46,0.1541
+TS-00740,2017-11-23,Standard,C057,Corporate,UK,West,Office Supplies,Appliances,P0232,1403.22,11,0,309.4,0.2205
+TS-00741,2015-04-26,First,C022,Corporate,France,South,Office Supplies,Paper,P0385,2135.13,10,0,564.7,0.2645
+TS-00742,2014-06-22,First,C160,Home Office,Japan,West,Office Supplies,Appliances,P0219,567.82,1,0.2,11.88,0.0209
+TS-00743,2016-07-12,Standard,C068,Corporate,USA,West,Office Supplies,Appliances,P0184,1934.72,6,0,380.66,0.1968
+TS-00744,2014-06-18,Standard,C031,Home Office,USA,EMEA,Office Supplies,Labels,P0185,1551.9,5,0,374.3,0.2412
+TS-00745,2014-03-20,Second,C049,Corporate,France,East,Technology,Accessories,P0386,1626.76,5,0,483.84,0.2974
+TS-00746,2017-01-17,First,C194,Corporate,Germany,West,Office Supplies,Binders,P0242,1977.1,7,0.15,-0.97,-0.0005
+TS-00747,2017-09-01,First,C194,Corporate,Brazil,East,Technology,Accessories,P0370,560.08,12,0,134.73,0.2406
+TS-00748,2016-08-02,Standard,C113,Corporate,Brazil,East,Office Supplies,Binders,P0286,1040.53,12,0.15,98.47,0.0946
+TS-00749,2014-03-03,Second,C087,Home Office,UK,East,Office Supplies,Paper,P0215,747.26,12,0,109.6,0.1467
+TS-00750,2016-05-21,First,C202,Home Office,Germany,EMEA,Technology,Copiers,P0072,733.14,10,0,220.01,0.3001
+TS-00751,2014-11-11,Second,C017,Home Office,Australia,EMEA,Office Supplies,Labels,P0097,2194.73,10,0.15,260.15,0.1185
+TS-00752,2016-08-30,Standard,C173,Home Office,France,South,Furniture,Tables,P0017,1540.83,5,0.3,-669.03,-0.4342
+TS-00753,2017-11-12,First,C018,Consumer,Brazil,East,Technology,Copiers,P0030,493.62,7,0,153.69,0.3114
+TS-00754,2016-01-25,Standard,C029,Consumer,France,West,Technology,Phones,P0275,2066.1,7,0.15,423.33,0.2049
+TS-00755,2016-05-06,Second,C041,Corporate,India,East,Office Supplies,Binders,P0301,329.24,4,0,48.86,0.1484
+TS-00756,2015-02-20,Standard,C212,Corporate,Australia,East,Technology,Copiers,P0310,37.72,3,0.2,5.75,0.1524
+TS-00757,2015-05-21,Second,C089,Home Office,India,South,Technology,Machines,P0201,1115.29,10,0,330.92,0.2967
+TS-00758,2017-06-09,Second,C099,Consumer,France,East,Furniture,Furnishings,P0358,2161.92,12,0.15,-250.94,-0.1161
+TS-00759,2017-03-10,First,C235,Home Office,USA,Central,Furniture,Furnishings,P0358,590.47,3,0,62.56,0.1059
+TS-00760,2015-03-21,First,C197,Home Office,Japan,Central,Office Supplies,Appliances,P0210,2388.85,2,0,425.72,0.1782
+TS-00761,2016-07-12,Standard,C102,Consumer,Germany,EMEA,Furniture,Tables,P0006,126.23,1,0.5,-84.67,-0.6708
+TS-00762,2015-05-29,Standard,C022,Corporate,UK,APAC,Furniture,Chairs,P0366,1801.85,8,0.2,-114.92,-0.0638
+TS-00763,2016-06-15,First,C101,Corporate,France,East,Furniture,Furnishings,P0040,426.0,1,0,30.4,0.0714
+TS-00764,2017-10-07,Second,C179,Consumer,Germany,South,Furniture,Tables,P0326,872.25,4,0.3,-354.92,-0.4069
+TS-00765,2016-12-06,Standard,C238,Corporate,UK,APAC,Technology,Phones,P0192,753.81,1,0,261.13,0.3464
+TS-00766,2015-05-04,Standard,C175,Consumer,USA,South,Furniture,Bookcases,P0113,86.51,1,0.1,-1.33,-0.0154
+TS-00767,2014-07-17,First,C049,Home Office,UK,East,Technology,Accessories,P0278,124.75,9,0,39.63,0.3177
+TS-00768,2016-03-20,Standard,C103,Consumer,Japan,East,Office Supplies,Binders,P0007,272.01,6,0,48.84,0.1796
+TS-00769,2016-03-08,Second,C078,Consumer,Brazil,Central,Furniture,Furnishings,P0053,1585.95,5,0.1,111.25,0.0701
+TS-00770,2017-12-30,First,C237,Corporate,France,Central,Technology,Accessories,P0171,1447.68,11,0.15,279.94,0.1934
+TS-00771,2014-12-26,Standard,C129,Home Office,Germany,South,Technology,Machines,P0120,180.68,1,0.2,12.13,0.0671
+TS-00772,2014-02-13,Standard,C036,Corporate,Japan,East,Technology,Phones,P0256,1776.23,4,0,618.45,0.3482
+TS-00773,2015-08-31,Second,C082,Corporate,Germany,East,Furniture,Chairs,P0267,1548.05,4,0.2,-190.43,-0.123
+TS-00774,2016-04-29,Standard,C053,Consumer,Germany,East,Technology,Machines,P0341,2035.7,6,0.1,336.83,0.1655
+TS-00775,2015-05-24,Second,C018,Home Office,UK,South,Technology,Accessories,P0027,1261.1,3,0.2,135.53,0.1075
+TS-00776,2017-07-23,Standard,C130,Consumer,USA,Central,Furniture,Chairs,P0219,433.35,9,0,20.24,0.0467
+TS-00777,2016-08-14,First,C052,Home Office,India,East,Office Supplies,Paper,P0247,602.92,3,0,119.7,0.1985
+TS-00778,2014-06-13,Standard,C210,Corporate,Brazil,East,Office Supplies,Appliances,P0011,1140.3,7,0.15,167.54,0.1469
+TS-00779,2016-02-21,Second,C073,Corporate,Australia,EMEA,Office Supplies,Binders,P0288,1298.53,9,0,282.36,0.2174
+TS-00780,2017-05-26,Standard,C002,Corporate,Germany,East,Office Supplies,Binders,P0257,1721.37,4,0,474.67,0.2758
+TS-00781,2016-02-06,First,C019,Corporate,Australia,South,Office Supplies,Appliances,P0020,2329.77,6,0.15,31.64,0.0136
+TS-00782,2014-09-12,First,C182,Consumer,Brazil,East,Office Supplies,Labels,P0326,1835.82,5,0.1,247.28,0.1347
+TS-00783,2017-11-11,Second,C162,Home Office,Germany,South,Office Supplies,Binders,P0358,2225.11,12,0,490.94,0.2206
+TS-00784,2017-09-25,Second,C064,Corporate,France,EMEA,Technology,Accessories,P0007,1104.02,11,0,345.82,0.3132
+TS-00785,2014-08-28,Second,C065,Corporate,India,APAC,Furniture,Furnishings,P0257,1415.06,2,0,115.22,0.0814
+TS-00786,2016-12-27,Standard,C163,Home Office,Japan,West,Technology,Copiers,P0074,1766.76,12,0,492.65,0.2788
+TS-00787,2015-07-05,Standard,C199,Home Office,Australia,South,Technology,Accessories,P0269,1683.64,1,0,507.01,0.3011
+TS-00788,2016-05-03,First,C035,Home Office,UK,South,Technology,Machines,P0250,426.11,6,0,126.74,0.2974
+TS-00789,2015-01-08,Standard,C067,Corporate,Australia,EMEA,Technology,Phones,P0226,1958.2,3,0,645.44,0.3296
+TS-00790,2017-07-07,Standard,C071,Home Office,USA,East,Technology,Phones,P0176,209.95,2,0.15,37.06,0.1765
+TS-00791,2014-03-02,Standard,C171,Corporate,Germany,South,Technology,Accessories,P0050,1621.27,2,0,611.87,0.3774
+TS-00792,2015-03-09,Second,C194,Corporate,Japan,EMEA,Technology,Phones,P0310,1257.78,5,0.2,190.23,0.1512
+TS-00793,2016-05-29,Standard,C092,Home Office,Japan,West,Office Supplies,Storage,P0052,2398.68,4,0.1,252.34,0.1052
+TS-00794,2014-01-07,First,C193,Home Office,UK,East,Office Supplies,Appliances,P0189,81.12,2,0,14.44,0.178
+TS-00795,2016-07-14,Standard,C207,Home Office,Japan,South,Technology,Copiers,P0348,1591.34,1,0.1,408.97,0.257
+TS-00796,2016-06-28,Second,C239,Corporate,Brazil,APAC,Furniture,Furnishings,P0338,1477.97,2,0.1,-37.05,-0.0251
+TS-00797,2017-12-03,Second,C214,Corporate,Brazil,EMEA,Furniture,Furnishings,P0087,484.28,3,0,59.07,0.122
+TS-00798,2016-07-02,First,C180,Home Office,USA,EMEA,Furniture,Furnishings,P0055,593.35,4,0,73.72,0.1242
+TS-00799,2016-06-09,First,C032,Consumer,France,West,Technology,Phones,P0274,2168.3,5,0,619.59,0.2857
+TS-00800,2017-07-21,First,C088,Consumer,Australia,APAC,Technology,Copiers,P0368,812.07,4,0,184.62,0.2273

@@ -1,0 +1,4 @@
+build ok -> examples\superstore\build\index.html
+
+1 recommendation(s) (nothing is forbidden):
+  [09-bar-subcat-profit.json] bar truncated to 8 bars (5 hidden)

@@ -1,0 +1,13 @@
+{
+  "type": "pivot",
+  "title": "Region × Kategorie: Profit",
+  "goal": "zeigen, wo verdient und wo verbrannt wird — auf einen Blick durch Heatmap",
+  "data": {
+    "source": "store",
+    "rows": "region",
+    "columns": "category",
+    "aggregate": { "column": "profit", "fn": "sum" },
+    "value_format": "eur_signed"
+  },
+  "options": { "heatmap": true, "row_totals": true, "max_rows": 6 }
+}

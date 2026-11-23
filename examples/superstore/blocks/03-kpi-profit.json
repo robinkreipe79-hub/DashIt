@@ -1,0 +1,11 @@
+{
+  "type": "kpi",
+  "title": "Gesamtprofit",
+  "goal": "was nach Rabatten übrig bleibt — die Wahrheit hinter dem Umsatz",
+  "data": {
+    "source": "store",
+    "aggregate": { "column": "profit", "fn": "sum" },
+    "format": "eur_signed"
+  },
+  "options": { "note": "nach Discount, vor Steuer" }
+}

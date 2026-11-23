@@ -1,0 +1,12 @@
+{
+  "type": "kpi",
+  "title": "Gesamtumsatz",
+  "goal": "die Hauptkennzahl des gesamten Zeitraums auf einen Blick",
+  "data": {
+    "source": "store",
+    "aggregate": { "column": "sales", "fn": "sum" },
+    "format": "eur"
+  },
+  "options": { "note": "Jan 2014 – Dez 2017, alle Regionen",
+               "sparkline": { "group_by": { "column": "order_date", "granularity": "month" } } }
+}

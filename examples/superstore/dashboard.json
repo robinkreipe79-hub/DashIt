@@ -1,0 +1,25 @@
+{
+  "name": "Global Retail Command",
+  "subtitle": "TESTDATEN (superstore-ähnlich, generiert) · 2014–2017",
+  "story": "Wo verdient der Superstore — und wo frisst der Discount die Marge? Eine Kommandozentrale über vier Jahre Bestelldaten: Umsatz und Profit im Zeitverlauf, Regionen × Kategorien als Pivot, und die Sub-Kategorien, in denen Discount Verluste erzeugt.",
+  "grid": { "columns": 12, "gap": 16, "density": "comfortable" },
+  "theme": "light",
+  "data": [
+    { "id": "store", "file": "data/superstore.csv", "format": "csv",
+      "source_note": "Synthetische Demo-Daten (seed 42, lokal generiert)",
+      "source_url": "" }
+  ],
+  "blocks": [
+    { "file": "blocks/01-header.json",            "span": 12 },
+    { "file": "blocks/02-kpi-sales.json",         "span": 3 },
+    { "file": "blocks/03-kpi-profit.json",        "span": 3 },
+    { "file": "blocks/04-kpi-margin.json",        "span": 3 },
+    { "file": "blocks/05-kpi-orders.json",        "span": 3 },
+    { "file": "blocks/06-line-monthly.json",      "span": 8 },
+    { "file": "blocks/07-bar-segment.json",       "span": 4 },
+    { "file": "blocks/08-pivot-region.json",      "span": 12 },
+    { "file": "blocks/09-bar-subcat-profit.json", "span": 6 },
+    { "file": "blocks/10-markdown-insight.json",  "span": 6 },
+    { "file": "blocks/11-footer.json",            "span": 12 }
+  ]
+}

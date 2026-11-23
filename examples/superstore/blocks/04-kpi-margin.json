@@ -1,0 +1,11 @@
+{
+  "type": "kpi",
+  "title": "Ø Marge je Bestellung",
+  "goal": "Gesundheit des Geschäfts in einer Verhältniszahl",
+  "data": {
+    "source": "store",
+    "aggregate": { "column": "margin", "fn": "avg" },
+    "format": "pct"
+  },
+  "options": { "note": "arithm. Mittel über Bestellungen" }
+}

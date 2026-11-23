@@ -1,0 +1,12 @@
+{
+  "type": "kpi",
+  "title": "Bestellungen",
+  "goal": "Volumen hinter den Geldzahlen",
+  "data": {
+    "source": "store",
+    "aggregate": { "fn": "count" },
+    "format": "int"
+  },
+  "options": { "note": "einzigartige Aufträge im Testdatensatz",
+               "sparkline": { "group_by": { "column": "order_date", "granularity": "quarter" } } }
+}
