@@ -14,7 +14,7 @@ version your dashboard block by block, diffable in git.
 
 ![Example dashboard built with DashIt](examples/superstore/build/shot-cropped.png)
 
-*(Example: `examples/superstore` — built from synthetic demo data, editorial theme.)*
+*(Example: `examples/superstore` — built from synthetic demo data, light theme.)*
 
 ## Why blocks?
 
@@ -52,6 +52,9 @@ Then just ask Claude: *"build me a dashboard from data/sales.csv"* — the skill
 triggers automatically once it is in `.claude/skills/dashit/`.
 
 ## Quickstart
+
+Run these from the project root where you installed the skill
+(`.claude/skills/dashit` lives there):
 
 ```bash
 python .claude/skills/dashit/scripts/dashit.py init "My Dashboard" ./my-dash
