@@ -1,8 +1,8 @@
-# DashIt
+﻿# DashIt
 
 > Dashboards are projects, not one-shot HTML.
 
-[![CI](https://github.com/USER/dashit/actions/workflows/ci.yml/badge.svg)](https://github.com/USER/dashit/actions/workflows/ci.yml)
+[![CI](https://github.com/robinkreipe79-hub/DashIt/actions/workflows/ci.yml/badge.svg)](https://github.com/robinkreipe79-hub/DashIt/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://devguide.python.org/versions/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
@@ -51,7 +51,7 @@ cp -r skill .claude/skills/dashit
 Personal (available in every project):
 
 ```bash
-git clone https://github.com/USER/dashit ~/.claude/skills/dashit-skill
+git clone https://github.com/robinkreipe79-hub/DashIt ~/.claude/skills/dashit-skill
 ln -s ~/.claude/skills/dashit-skill/skill ~/.claude/skills/dashit   # or copy
 ```
 

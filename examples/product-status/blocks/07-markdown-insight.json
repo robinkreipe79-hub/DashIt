@@ -2,5 +2,5 @@
   "type": "markdown",
   "title": "Hinweis",
   "goal": "Erklären, wie die Live-Steuerung funktioniert",
-  "body": "**Ohne Server bleibt alles lesbar.** Die Statusfelder zeigen den zuletzt gespeicherten Stand, die Schaltflächen sind dann inaktiv.\n\n**Mit `python dashit.py serve`** werden Statusfelder live und die Schaltflächen aktiv: Status durchschalten, Report-Skript starten, Specs öffnen. Befehle stehen ausschließlich in `actions.json` — nie im HTML."
+  "text": "**Ohne Server bleibt alles lesbar.** Die Statusfelder zeigen den zuletzt gespeicherten Stand, die Schaltflächen sind dann inaktiv.\n\n**Mit `python dashit.py serve`** werden Statusfelder live und die Schaltflächen aktiv: Status durchschalten, Report-Skript starten, Specs öffnen. Befehle stehen ausschließlich in `actions.json` — nie im HTML."
 }
