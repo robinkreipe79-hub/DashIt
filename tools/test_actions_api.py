@@ -4,6 +4,7 @@
 Usage: python tools/test_actions_api.py [port]
 Starts expecting the product-status example on 127.0.0.1:<port>.
 """
+import http.client
 import json
 import sys
 import urllib.request
@@ -70,9 +71,6 @@ with urllib.request.urlopen(BASE + "/") as r:
 check("GET / serves HTML", 'data-action="cycle-status"' in body and "dashit" in body)
 
 # 8) local-only guard: foreign Host / Origin / content-type must be rejected
-import http.client
-
-
 def raw(method, path, headers, body=b"{}"):
     c = http.client.HTTPConnection("127.0.0.1", int(BASE.rsplit(":", 1)[1]), timeout=5)
     c.putrequest(method, path, skip_host=True, skip_accept_encoding=True)

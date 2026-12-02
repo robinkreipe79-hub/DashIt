@@ -36,7 +36,7 @@ from string import Template
 LOCALE = "en"
 
 
-def set_locale(loc):
+def set_locale(loc: str) -> None:
     global LOCALE
     LOCALE = loc if loc in ("de", "en") else "en"
 
@@ -52,7 +52,7 @@ def _grp(x):
     return s.replace(",", ".") if LOCALE == "de" else s
 
 
-def _t(de, en):
+def _t(de: str, en: str) -> str:
     """UI string per locale (engine text follows manifest locale, like numbers)."""
     return de if LOCALE == "de" else en
 
@@ -97,7 +97,7 @@ def _try_date(s):
     return None
 
 
-def load_csv(path):
+def load_csv(path: str) -> tuple[dict[str, str], list[dict]]:
     """Return (columns {name: type}, rows [dict]). Types: num|date|str."""
     with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
@@ -109,7 +109,9 @@ def load_csv(path):
         vals = [r.get(name, "") for r in raw[:200]]
         nums = [_try_number(v) for v in vals]
         dates = [_try_date(v) for v in vals]
-        filled = [v for v in vals if v.strip()]
+        # NA markers count as missing, not as non-numeric strings
+        filled = [v for v in vals
+                  if v.strip() and v.strip().upper() not in ("NA", "N/A", "NULL", "NAN")]
         if filled and sum(1 for d in dates if d) / max(len(filled), 1) > 0.9:
             cols[name] = "date"
         elif filled and sum(1 for n in nums if n is not None) / max(len(filled), 1) > 0.8:
@@ -176,7 +178,7 @@ def _group_label(v):
     return str(v)
 
 
-def query(rows, spec):
+def query(rows: list[dict], spec: dict) -> list[tuple]:
     """spec: {source rows, filter?, group_by?, aggregate} -> [(label, value)]."""
     data = rows
     flt = spec.get("filter")
@@ -283,7 +285,7 @@ def pivot_query(rows, spec):
 # Formatting
 # --------------------------------------------------------------------------
 
-def fmt(v, f="compact"):
+def fmt(v: float | None, f: str = "compact") -> str:
     if v is None:
         return "–"
     sign = "-" if v < 0 else ""
@@ -304,9 +306,11 @@ def fmt(v, f="compact"):
     return _compact(v)
 
 
-def _compact(a):
+def _compact(a: float) -> str:
     """Consistent magnitude formatting: no mixed decimals next to K-notation
     (early iteration finding). >=100 renders integer, below that max 1 decimal."""
+    if a < 0:
+        return "-" + _compact(-a)  # negatives take the same magnitude path
     if a >= 1_000_000_000:
         s = "%.1fB" % (a / 1e9)
     elif a >= 1_000_000:
@@ -466,7 +470,7 @@ def line_chart_svg(points, theme, opts, height=260, width=760, legend=None):
 def bar_chart_svg(items, theme, opts, height=260, width=620):
     """items: [(label, value)] horizontal bars, negative values in neg color."""
     w = width
-    maxlab = max((len(str(l)) for l, _ in items), default=10)
+    maxlab = max((len(str(lab)) for lab, _ in items), default=10)
     pad_l = min(220, 14 + maxlab * 7.2)
     pad_r, pad_t = 70, 8
     ih = height - pad_t - 8
@@ -644,7 +648,7 @@ def render_table(b, rows, warn):
     head = '<tr><th>%s</th><th class="num">%s</th></tr>' % (
         escape(spec.get("label_column", "Label")), escape(spec.get("value_column", "Value")))
     body = "".join("<tr><td>%s</td><td class=\"num\">%s</td></tr>"
-                   % (escape(str(l)), fmt(v, f)) for l, v in items)
+                   % (escape(str(lab)), fmt(v, f)) for lab, v in items)
     return ('<section class="block block-table"><h3 class="block-title">%s</h3>'
             '<table><thead>%s</thead><tbody>%s</tbody></table></section>'
             % (escape(b.get("title", "")), head, body))
@@ -902,7 +906,7 @@ def state_path(project_dir):
     return os.path.join(project_dir, "state.json")
 
 
-def load_state(project_dir):
+def load_state(project_dir: str) -> dict:
     p = state_path(project_dir)
     if os.path.exists(p):
         try:
@@ -914,13 +918,13 @@ def load_state(project_dir):
     return {}
 
 
-def save_state(project_dir, state):
+def save_state(project_dir: str, state: dict) -> None:
     with open(state_path(project_dir), "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 
-def state_get(state, dotted):
+def state_get(state: dict, dotted: str):
     cur = state
     for part in dotted.split("."):
         if not isinstance(cur, dict) or part not in cur:
@@ -929,7 +933,7 @@ def state_get(state, dotted):
     return cur
 
 
-def state_set(state, dotted, value):
+def state_set(state: dict, dotted: str, value) -> None:
     parts = dotted.split(".")
     cur = state
     for part in parts[:-1]:
@@ -939,7 +943,7 @@ def state_set(state, dotted, value):
     cur[parts[-1]] = value
 
 
-def load_actions(project_dir):
+def load_actions(project_dir: str) -> dict:
     """Read + validate actions.json. Returns {id: action} or {} if absent."""
     p = os.path.join(project_dir, "actions.json")
     if not os.path.exists(p):
@@ -948,7 +952,7 @@ def load_actions(project_dir):
         with open(p, encoding="utf-8-sig") as f:
             raw = json.load(f)
     except ValueError as e:
-        raise BuildError("actions.json is not valid JSON: %s" % e)
+        raise BuildError("actions.json is not valid JSON: %s" % e) from e
     out = {}
     for a in raw.get("actions", []):
         aid = a.get("id")
@@ -981,7 +985,7 @@ def load_actions(project_dir):
     return out
 
 
-def apply_state_bindings(html, state):
+def apply_state_bindings(html: str, state: dict) -> tuple[str, list]:
     """Replace {{state:a.b}} with a live-bound span carrying the current
     value as offline fallback. Returns (html, [bound_paths])."""
     paths = []
@@ -1098,14 +1102,15 @@ def _run_action(a, project_dir, state, lock):
             if not os.path.exists(path):
                 return {"ok": False, "kind": "open", "error": "not found: %s" % target}
             if os.name == "nt":
-                os.startfile(path)  # noqa: S606 - registered handler, user-owned file
+                # registered OS handler for a user-owned file
+                os.startfile(path)
             else:
                 subprocess.run(["xdg-open", path], check=False, timeout=10)
         return {"ok": True, "kind": "open"}
     # run
     try:
         proc = subprocess.run(a["command"], cwd=project_dir, capture_output=True,
-                              text=True, timeout=a.get("timeout", 30))
+                              text=True, timeout=a.get("timeout", 30), check=False)
         out = proc.stdout or ""
         err = proc.stderr or ""
         return {"ok": proc.returncode == 0, "kind": "run", "exit": proc.returncode,
@@ -1116,7 +1121,7 @@ def _run_action(a, project_dir, state, lock):
         return {"ok": False, "kind": "run", "error": str(e)}
 
 
-def serve(project_dir, port=8765, build_first=True):
+def serve(project_dir: str, port: int = 8765, build_first: bool = True) -> None:
     """Live mode: serve build/index.html + a localhost-only JSON API."""
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -1304,13 +1309,16 @@ def load_project(project_dir):
     mpath = os.path.join(project_dir, "dashboard.json")
     if not os.path.exists(mpath):
         raise BuildError("no dashboard.json in %s" % project_dir)
-    manifest = json.load(open(mpath, encoding="utf-8"))
+    # utf-8-sig: tolerates the BOM Windows editors (e.g. Notepad) write
+    with open(mpath, encoding="utf-8-sig") as f:
+        manifest = json.load(f)
     blocks = []
-    for i, entry in enumerate(manifest.get("blocks", [])):
+    for entry in manifest.get("blocks", []):
         bpath = os.path.join(project_dir, entry["file"])
         if not os.path.exists(bpath):
             raise BuildError("block file missing: %s" % entry["file"])
-        b = json.load(open(bpath, encoding="utf-8"))
+        with open(bpath, encoding="utf-8-sig") as f:
+            b = json.load(f)
         b["_id"] = os.path.basename(bpath)
         b["_span"] = entry.get("span", 6)
         b["_file"] = entry["file"]
@@ -1330,7 +1338,7 @@ def slop_checks(blocks, warnings):
     # (kpi-context check lives in render_kpi - single source, no double warnings)
 
 
-def build(project_dir, sketch_file=None):
+def build(project_dir: str, sketch_file: str | None = None) -> None:
     manifest, blocks = load_project(project_dir)
     set_locale(manifest.get("locale", "en"))
     theme = THEMES.get(manifest.get("theme", "light"), THEMES["light"])
@@ -1351,7 +1359,8 @@ def build(project_dir, sketch_file=None):
 
     sketch_block = None
     if sketch_file:
-        sketch_block = json.load(open(sketch_file, encoding="utf-8"))
+        with open(sketch_file, encoding="utf-8-sig") as f:
+            sketch_block = json.load(f)
         sketch_block["_id"] = "sketch:" + os.path.basename(sketch_file)
         sketch_block["_span"] = sketch_block.get("span", 6)
         if not sketch_block.get("insert_after"):
@@ -1368,7 +1377,7 @@ def build(project_dir, sketch_file=None):
         if bcss:
             for m in re.finditer(r"#[0-9a-fA-F]{3,8}\b", bcss):
                 warn(b["_id"], "block css hardcodes color %s - prefer var(--token)" % m.group(0))
-            if re.search(r"linear-gradient", bcss, re.I):
+            if re.search(r"linear-gradient", bcss, re.IGNORECASE):
                 warn(b["_id"], "block css uses a gradient - classic AI-look signal")
             user_css.append("/* %s */\n%s" % (b["_id"], bcss))
         t = b.get("type")
@@ -1473,7 +1482,7 @@ SCAFFOLD_BLOCKS = {
 }
 
 
-def init(name, target):
+def init(name: str, target: str | None = None) -> None:
     d = target or re.sub(r"[^a-z0-9-]+", "-", name.lower()).strip("-")
     os.makedirs(os.path.join(d, "blocks"), exist_ok=True)
     os.makedirs(os.path.join(d, "data"), exist_ok=True)
@@ -1492,11 +1501,11 @@ def init(name, target):
     print("scaffold created: %s (next: put CSV at data/main.csv, then scan it)" % d)
 
 
-def scan(path):
+def scan(path: str) -> None:
     cols, rows = load_csv(path)
     print("columns (%d rows):" % len(rows))
     for name, typ in cols.items():
-        vals = set(str(r.get(name)) for r in rows)
+        vals = {str(r.get(name)) for r in rows}
         card = len(vals)
         sample = sorted(vals)[:3] if card <= 50 else sorted(vals)[:: max(1, card // 3)][:3]
         print("  %-24s %-5s cardinality=%-6d e.g. %s" % (name, typ, card, ", ".join(sample)))

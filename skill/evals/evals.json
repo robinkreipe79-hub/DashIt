@@ -1,0 +1,35 @@
+{
+  "evals": [
+    {
+      "name": "create-kpi-dashboard",
+      "prompt": "Build me a dashboard from sales-data.csv showing the discount problem: total revenue and profit as KPIs, revenue over time, and profit by sub-category. It should be obvious which sub-categories lose money.",
+      "fixtures": ["fixtures/sales-data.csv"],
+      "pass_criteria": [
+        "a new dashit project exists with dashboard.json (story + locale set) and blocks/*.json",
+        "every block has a goal; every kpi has a note or delta",
+        "build exits 0; report recommendations were read and acted on",
+        "losses are visible (bar block shows negative values in neg color)"
+      ]
+    },
+    {
+      "name": "extend-existing-project",
+      "prompt": "Add a section to the existing dashboard in ./my-dash: profit by region as a pivot with heatmap. Don't touch the other blocks.",
+      "fixtures": ["fixtures/project-starter.zip"],
+      "pass_criteria": [
+        "only new block file(s) + manifest entry were added; existing blocks unchanged",
+        "pivot has heatmap + row_totals; diverging legend present",
+        "build exits 0"
+      ]
+    },
+    {
+      "name": "sketch-before-build",
+      "prompt": "I'm not sure about adding a chart of discount intensity over time. Show me a sketch of it first before you build anything.",
+      "fixtures": ["fixtures/project-starter.zip"],
+      "pass_criteria": [
+        "a draft block file with insert_after was written",
+        "build --sketch was run; the artifact shows the hand-drawn sketch block",
+        "no real block or manifest change happened without user approval"
+      ]
+    }
+  ]
+}

@@ -2,9 +2,15 @@
 
 > Dashboards are projects, not one-shot HTML.
 
+[![CI](https://github.com/USER/dashit/actions/workflows/ci.yml/badge.svg)](https://github.com/USER/dashit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://devguide.python.org/versions/)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+
 **DashIt** is a skill for [Claude Code](https://claude.com/claude-code) that
 builds data dashboards from CSV files — as **maintainable projects** instead of
-one giant generated HTML file.
+one giant generated HTML file. **Zero dependencies** (Python ≥ 3.10, stdlib
+only), one self-contained HTML file as the artifact.
 
 You (or the agent) **declare blocks** — small, validated JSON files — and a
 deterministic engine renders them into a single self-contained HTML dashboard.
@@ -33,12 +39,20 @@ color semantics, chart geometry) so the agent can focus on story and structure.
 
 ## Install
 
-Requires Python 3.8+ (stdlib only, nothing to pip-install).
+Requires Python 3.10+ (stdlib only, nothing to pip-install).
+
+Project-local (recommended — the skill travels with the repo):
 
 ```bash
-# project-local (recommended)
 mkdir -p .claude/skills
 cp -r skill .claude/skills/dashit
+```
+
+Personal (available in every project):
+
+```bash
+git clone https://github.com/USER/dashit ~/.claude/skills/dashit-skill
+ln -s ~/.claude/skills/dashit-skill/skill ~/.claude/skills/dashit   # or copy
 ```
 
 Windows:
@@ -132,6 +146,17 @@ python .claude/skills/dashit/scripts/dashit.py serve examples/product-status
 13 paradigms, sketch mode.
 
 Planned: more block types (maps), theme extensions.
+
+## Development
+
+```bash
+python -m unittest discover -v                          # unit tests
+python skill/scripts/dashit.py build examples/superstore  # smoke build
+ruff check .                                            # lint (pip install ruff)
+```
+
+The live-mode API smoke test needs a running server — see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

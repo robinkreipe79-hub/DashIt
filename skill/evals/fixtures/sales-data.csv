@@ -1,0 +1,13 @@
+order_id,order_date,region,segment,category,sub_category,sales,discount,profit
+1001,2024-01-15,West,Consumer,Furniture,Tables,2200,0.35,-640
+1002,2024-01-20,Central,Corporate,Technology,Copiers,4100,0.10,1180
+1003,2024-02-03,East,Consumer,Office Supplies,Binders,260,0.00,88
+1004,2024-02-14,West,Consumer,Furniture,Chairs,1450,0.15,240
+1005,2024-03-01,South,Corporate,Technology,Phones,3200,0.20,420
+1006,2024-03-11,East,Home Office,Office Supplies,Paper,140,0.00,62
+1007,2024-04-02,West,Consumer,Furniture,Tables,1900,0.30,-510
+1008,2024-04-18,Central,Consumer,Technology,Accessories,980,0.05,270
+1009,2024-05-06,South,Home Office,Furniture,Bookcases,760,0.10,95
+1010,2024-05-22,West,Corporate,Office Supplies,Storage,1150,0.00,390
+1011,2024-06-09,East,Consumer,Technology,Copiers,5300,0.08,1590
+1012,2024-06-25,Central,Home Office,Furniture,Tables,2400,0.40,-880
