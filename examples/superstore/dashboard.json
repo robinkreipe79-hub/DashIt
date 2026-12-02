@@ -4,6 +4,7 @@
   "story": "Wo verdient der Superstore — und wo frisst der Discount die Marge? Eine Kommandozentrale über vier Jahre Bestelldaten: Umsatz und Profit im Zeitverlauf, Regionen × Kategorien als Pivot, und die Sub-Kategorien, in denen Discount Verluste erzeugt.",
   "grid": { "columns": 12, "gap": 16, "density": "comfortable" },
   "theme": "light",
+  "locale": "de",
   "data": [
     { "id": "store", "file": "data/superstore.csv", "format": "csv",
       "source_note": "Synthetische Demo-Daten (seed 42, lokal generiert)",

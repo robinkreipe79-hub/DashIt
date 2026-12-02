@@ -92,8 +92,9 @@ Four themes ship as first-class citizens: **light** (neutral pro), **dark**,
 **editorial** (serif newsroom), **mono** (terminal). Color roles are semantic
 (`--accent` data, `--pos` gains, `--neg` losses — red/teal, colorblind-safe),
 numbers are tabular. Thirteen design paradigms (Swiss, Data-Ink, Bento,
-Brutalist, Retro-Print, …) sit on top as token sets — pick one per dashboard
-so your dashboards don't all look alike:
+Brutalist, Retro-Print, …) are documented as ready-to-copy token sets you
+apply via the CSS override mechanism — pick one per dashboard so your
+dashboards don't all look alike:
 [`skill/references/design-paradigms.md`](skill/references/design-paradigms.md).
 
 The design rules the engine nags you about are distilled in

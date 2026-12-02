@@ -1,7 +1,7 @@
 # DashIt design rules (distilled from product research — the anti-slop checklist)
 
 Verified against real products (Stripe, Vercel/Geist, Linear, Grafana, Plausible,
-Geckoboard, Shopify/Polaris, Maybe Finance) and research/design-paradigms.md.
+Geckoboard, Shopify/Polaris, Maybe Finance) and design-paradigms.md.
 Rules 13–34 were learned the hard way: every one of them fixed a concrete,
 recurring defect found when real viewers reviewed real generated dashboards.
 

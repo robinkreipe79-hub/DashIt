@@ -69,6 +69,32 @@ with urllib.request.urlopen(BASE + "/") as r:
     body = r.read().decode("utf-8")
 check("GET / serves HTML", 'data-action="cycle-status"' in body and "dashit" in body)
 
+# 8) local-only guard: foreign Host / Origin / content-type must be rejected
+import http.client
+
+
+def raw(method, path, headers, body=b"{}"):
+    c = http.client.HTTPConnection("127.0.0.1", int(BASE.rsplit(":", 1)[1]), timeout=5)
+    c.putrequest(method, path, skip_host=True, skip_accept_encoding=True)
+    for k, v in headers.items():
+        c.putheader(k, v)
+    c.endheaders(body)
+    r = c.getresponse()
+    r.read()
+    c.close()
+    return r.status
+
+
+check("foreign Host -> 403", raw("GET", "/api/state", {"Host": "evil.example"}) == 403)
+check("foreign Origin -> 403",
+      raw("GET", "/api/state", {"Host": "127.0.0.1", "Origin": "http://evil.example"}) == 403)
+check("text/plain POST -> 415",
+      raw("POST", "/api/run", {"Host": "127.0.0.1",
+                               "Content-Type": "text/plain"}, b'{"action":"cycle-status"}') == 415)
+check("browser-same-origin GET ok",
+      raw("GET", "/api/state", {"Host": "127.0.0.1",
+                                "Origin": BASE}) == 200)
+
 # restore initial state for a reproducible repo
 post("/api/state", {"product": {"status": "Geplant", "priority": "Normal"}})
 code, st = get("/api/state")

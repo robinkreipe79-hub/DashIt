@@ -13,6 +13,12 @@ Live mode: dashboards can execute functions and hold state.
   in as offline fallback, live-updating when served
 - Static projects unchanged: client JS only injected when actions/bindings
   exist
+- `serve` request hardening: Host allowlist (DNS-rebinding), Origin check
+  (cross-site fire), JSON content-type enforcement on POST
+- Locale-aware engine strings (en/de) — no hardcoded language regardless
+  of manifest locale
+- Test suite: `tools/test_engine.py` (pure unit tests, no server) +
+  `tools/test_actions_api.py` (live API smoke incl. guard checks)
 - New example: `examples/product-status`
 
 ## 0.1.0 — 2026-11-23
@@ -24,7 +30,8 @@ First public release.
   `pivot` (semantic diverging heatmap, row totals), `markdown`, `image`,
   `footer`, `custom` (free HTML/CSS on theme tokens)
 - Deterministic renderer → one self-contained HTML file (no CDNs, no JS libs)
-- 4 themes (light / dark / editorial / mono), 13 design paradigms (P01–P13)
+- 4 themes (light / dark / editorial / mono), 13 documented design
+  paradigms (P01–P13 reference token sets)
 - Sketch mode: `dashit.py build <proj> --sketch draft-block.json`
 - Build report: structural errors + design recommendations (nothing forbidden)
 - Locale-aware number formatting (en/de), tabular numerals

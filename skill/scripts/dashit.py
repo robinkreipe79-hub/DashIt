@@ -11,7 +11,7 @@ CLI:
                                     localhost (see actions.json - commands
                                     never live in the HTML)
 
-Philosophy (see docs/skill-vision.md): the agent DECLARES blocks (JSON),
+Philosophy: the agent DECLARES blocks (JSON),
 the engine RENDERS quality. Structural errors fail the build; design rules
 are warnings (recommendations, never prohibitions).
 """
@@ -25,8 +25,11 @@ import re
 import subprocess
 import sys
 import threading
+import urllib.parse
 import webbrowser
 import zlib
+from datetime import datetime
+from html import escape
 from string import Template
 
 # number formatting locale, set from manifest ("de" | "en", default "en")
@@ -47,8 +50,12 @@ def _grp(x):
     """thousands-grouped integer per locale: 9268 -> 9.268 (de) / 9,268 (en)"""
     s = "{:,.0f}".format(x)
     return s.replace(",", ".") if LOCALE == "de" else s
-from datetime import datetime
-from html import escape
+
+
+def _t(de, en):
+    """UI string per locale (engine text follows manifest locale, like numbers)."""
+    return de if LOCALE == "de" else en
+
 
 # --------------------------------------------------------------------------
 # Data loading & typing
@@ -576,8 +583,9 @@ def render_kpi(b, rows, theme, warn):
         bar_w = min(100.0, max(0.0, pct_t))
         target_html = ('<div class="kpi-target"><div class="kpi-target-bar">'
                        '<div class="kpi-target-fill" style="width:%.0f%%"></div></div>'
-                       '<div class="kpi-note">%.0f%% vom Ziel (%s)</div></div>'
-                       % (bar_w, pct_t, fmt(tg["value"], f)))
+                       '<div class="kpi-note">%s</div></div>'
+                       % (bar_w, _t("%.0f%% vom Ziel (%s)" % (pct_t, fmt(tg["value"], f)),
+                                   "%.0f%% of target (%s)" % (pct_t, fmt(tg["value"], f)))))
     return ('<section class="block block-kpi"><div class="kpi-label">%s</div>'
             '<div class="kpi-value">%s</div>%s%s%s%s</section>'
             % (escape(b.get("title", "")), fmt(val, f), delta_html, note, spark, target_html))
@@ -602,8 +610,10 @@ def render_bar(b, rows, theme, warn):
     if not items:
         warn(b["_id"], "bar query returned 0 rows - check source/filter/columns")
         return ('<section class="block block-chart"><h3 class="block-title">%s</h3>'
-                '<div class="kpi-note">Keine Daten für diese Abfrage (Quelle/Filter prüfen).</div></section>'
-                % escape(b.get("title", "")))
+                '<div class="kpi-note">%s</div></section>'
+                % (escape(b.get("title", "")),
+                   _t("Keine Daten für diese Abfrage (Quelle/Filter prüfen).",
+                      "No data for this query (check source/filter/columns).")))
     opts = dict(b.get("options", {}))
     opts.setdefault("value_format", spec.get("format",
                     opts.get("y_format", "compact")))
@@ -663,7 +673,7 @@ def _heat(v, vmin, vmax, theme):
 
 def _compact_k(v):
     """Uniform K-notation for table consistency: 3926 -> '3.9K' (rule 18).
-    Locale-aware like every other number (de: '3,9K') — D5-agent finding."""
+    Locale-aware like every other number (de: '3,9K') — early iteration finding."""
     sign = "-" if v < 0 else ""
     a = abs(v)
     return "%s%sK" % (sign, _dec("%.1f" % (a / 1000.0)))
@@ -706,12 +716,11 @@ def render_pivot(b, rows, theme, warn):
     legend = ""
     if opts.get("heatmap"):
         cells_l = []
-        steps = [-1.0, -0.5, 0.0, 0.5, 1.0] if (all_vals and min(all_vals) < 0 < max(all_vals)) \
-            else [0.0, 0.25, 0.5, 0.75, 1.0]
+        diverging = bool(all_vals and min(all_vals) < 0 < max(all_vals))
+        steps = [-1.0, -0.5, 0.0, 0.5, 1.0] if diverging else [0.0, 0.25, 0.5, 0.75, 1.0]
         for st in steps:
-            v = st * abs(vmin) if st < 0 else (st * vmax if vmin >= 0 else st * vmax)
-            if all_vals and min(all_vals) < 0 < max(all_vals):
-                v = abs(vmin) * st if st < 0 else vmax * st
+            # negative steps walk toward vmin, positive toward vmax
+            v = st * abs(vmin) if st < 0 else st * vmax
             bg = _heat(v, vmin, vmax, theme)
             cells_l.append('<span class="heat-cell" style="background:%s"></span>' % bg)
         legend = ('<div class="heat-legend"><span class="tick">%s</span>%s'
@@ -876,7 +885,7 @@ table.pivot td{text-align:right}
 
 
 # --------------------------------------------------------------------------
-# Actions & live state (v0.2) — see docs/ACTIONS-DESIGN.md
+# Actions & live state (v0.2) — reference: "Run it live" in SKILL.md
 #
 # Security model: commands live ONLY in the project's actions.json (the trust
 # boundary, same trust level as typing them into a terminal). The rendered
@@ -1135,8 +1144,44 @@ def serve(project_dir, port=8765, build_first=True):
             except ValueError:
                 return None
 
+        def _guard(self, post=False):
+            """Local-only hardening.
+
+            The API can trigger registered actions, so it must not be
+            reachable from web content (this server, other pages in the
+            browser, DNS-rebound names):
+            - Host must name this machine (blocks DNS rebinding).
+            - Origin, when a browser sends one, must be this server; absent
+              Origin is a non-browser client (curl, tests) and is allowed.
+            - POST bodies must be application/json — blocks cross-site
+              no-cors form fires riding on CORS-safelisted content types.
+            """
+            raw_host = (self.headers.get("Host") or "").lower()
+            host = raw_host[1:].split("]")[0] if raw_host.startswith("[") \
+                else raw_host.split(":")[0]
+            if host not in ("127.0.0.1", "localhost", "::1"):
+                self._json(403, {"error": "forbidden host"})
+                return False
+            origin = self.headers.get("Origin")
+            if origin:
+                try:
+                    ohost = (urllib.parse.urlsplit(origin).hostname or "").lower()
+                except ValueError:
+                    ohost = ""
+                if ohost not in ("127.0.0.1", "localhost", "::1"):
+                    self._json(403, {"error": "forbidden origin"})
+                    return False
+            if post:
+                ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+                if ctype != "application/json":
+                    self._json(415, {"error": "content-type must be application/json"})
+                    return False
+            return True
+
         def do_GET(self):
             path = self.path.split("?", 1)[0]
+            if not self._guard():
+                return
             if path == "/":
                 try:
                     with open(os.path.join(project_dir, "build", "index.html"), "rb") as f:
@@ -1163,6 +1208,8 @@ def serve(project_dir, port=8765, build_first=True):
         def do_POST(self):
             nonlocal state
             path = self.path.split("?", 1)[0]
+            if not self._guard(post=True):
+                return
             if path == "/api/run":
                 obj = self._body()
                 a = actions.get((obj or {}).get("action", ""))
@@ -1228,7 +1275,7 @@ def render_sketch_block(b, rows, theme, warn):
             d += "%.0f,%.0f " % (x, y)
             if i == 0:
                 d = d.replace("M%.0f,%.0f " % (x, y), "M%.0f,%.0f L" % (x, y))
-        gb = b.get("data", {}).get("group_by", "Zeit")
+        gb = b.get("data", {}).get("group_by", _t("Zeit", "Time"))
         xlab = "%s (%s)" % (gb.get("column"), gb.get("granularity")) if isinstance(gb, dict) else str(gb)
         ag = b.get("data", {}).get("aggregate", {})
         ylab = "%s (%s)" % (ag.get("column") or "count", ag.get("fn", "count"))
@@ -1240,12 +1287,12 @@ def render_sketch_block(b, rows, theme, warn):
     else:
         inner = ('<div style="font-family:%s;font-size:18px;color:var(--text)">'
                  "%s: %s</div>"
-                 % ("'Segoe Print','Bradley Hand',cursive",
-                    escape(t), escape(b.get("title", "Entwurf"))))
+                 % ("'Segoe Print','Bradbury Hand',cursive",
+                    escape(t), escape(b.get("title", _t("Entwurf", "Draft")))))
     return ('<section class="block sketch" data-block="%s"><span class="sketch-badge">'
-            'ENTWURF</span>%s<div class="kpi-note" style="font-size:12px">'
+            '%s</span>%s<div class="kpi-note" style="font-size:12px">'
             "%s</div></section>"
-            % (escape(b["_id"]), inner,
+            % (escape(b["_id"]), _t("ENTWURF", "DRAFT"), inner,
                " ".join("%.1f" % x for x in j[:3])))  # seed visible but harmless
 
 

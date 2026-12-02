@@ -179,9 +179,10 @@ everything):** every block accepts `"class": "..."` (extra class names on the
 block element) and `"css": "..."` (free CSS, injected after the theme CSS —
 full cascade wins, down to a single letter via your own selectors; use
 `var(--token)` colors to stay in-system; the build warns on hardcoded colors
-and gradients). See `references/design-paradigms.md` for the paradigm
-library (P01..): manifest `"paradigm"` (or the user) picks the look —
-vary it between dashboards so they do not all look alike.
+and gradients). See `references/design-paradigms.md` for a library of 13
+curated reference looks (P01–P13, each documented with its token set): pick
+one and apply it by overriding the theme tokens via project/block CSS — vary
+the choice between dashboards so they do not all look alike.
 
 ## Before you call it done
 
