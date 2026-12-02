@@ -5,6 +5,21 @@ Geckoboard, Shopify/Polaris, Maybe Finance) and design-paradigms.md.
 Rules 13–34 were learned the hard way: every one of them fixed a concrete,
 recurring defect found when real viewers reviewed real generated dashboards.
 
+## Contents
+
+1. The 12 hard-won rules
+2. Learned: context, sizing, color semantics (13–18)
+3. Learned: reduction, legends, locale (19–21)
+4. Learned: identity, contrast, closure, prose (22–25)
+5. Learned: quiet vs loud contexts (26)
+6. Learned: assertion titles and canvas fit (27–28)
+7. Learned: complete artifacts and print-grade curation (29–30)
+8. Learned: fewer, bigger units (31)
+9. Learned: accent dose window (32)
+10. Learned: whitespace rhythm and micro type (33)
+11. Learned: compactness and anchors (34)
+12. Layout patterns that read as professional
+
 ## The 12 hard-won rules
 
 1. **Color encodes meaning, never decoration.** Semantic roles only: accent =

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pure unit tests for the DashIt engine (no server, no browser).
 
-Run:  python tools/test_engine.py   (from the repo root)
+Run from the repo root:  python -m unittest discover -v
 """
 import json
 import os

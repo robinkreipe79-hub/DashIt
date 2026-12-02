@@ -6,6 +6,18 @@
 > `references/design-rules.md` (the anti-slop checklist). Status: 2026-11-12;
 > reference URLs verified.
 
+## Contents
+
+1. How the skill / agent uses this
+2. Token mapping (engine roles)
+3. Quick overview
+4. P01 Swiss · P02 Editorial · P03 Data-Ink/Tufte · P04 Bento/SaaS
+5. P05 Terminal · P06 Brutalism · P07 Bauhaus · P08 Retro-Print/Official
+6. P09 Corporate Clean · P10 Dark-Tech/Neon · P11 Scandi-Minimal
+7. P12 Data-Pop · P13 Ops-Density · P14 Neumorphism (blocked)
+8. Focal signature (mandatory per paradigm)
+9. Shuffle recommendation + switching rules
+
 ## How the skill / agent uses this
 
 - **Shuffle (default):** the agent draws a paradigm from the core rotation

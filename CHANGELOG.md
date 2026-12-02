@@ -15,10 +15,14 @@ Live mode: dashboards can execute functions and hold state.
   exist
 - `serve` request hardening: Host allowlist (DNS-rebinding), Origin check
   (cross-site fire), JSON content-type enforcement on POST
+- Python floor raised 3.8 → 3.10 (3.8/3.9 are EOL); unit tests moved to
+  `tests/` (`python -m unittest discover`), CI on 3.10/3.13/3.15 ×
+  ubuntu/windows, ruff-clean
 - Locale-aware engine strings (en/de) — no hardcoded language regardless
   of manifest locale
-- Test suite: `tools/test_engine.py` (pure unit tests, no server) +
-  `tools/test_actions_api.py` (live API smoke incl. guard checks)
+- Test suite: `tests/` (pure unit tests, no server —
+  `python -m unittest discover`) + `tools/test_actions_api.py` (live API
+  smoke incl. guard checks)
 - New example: `examples/product-status`
 
 ## 0.1.0 — 2026-11-23

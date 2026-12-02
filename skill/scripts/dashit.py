@@ -1292,7 +1292,7 @@ def render_sketch_block(b, rows, theme, warn):
     else:
         inner = ('<div style="font-family:%s;font-size:18px;color:var(--text)">'
                  "%s: %s</div>"
-                 % ("'Segoe Print','Bradbury Hand',cursive",
+                 % ("'Segoe Print','Bradley Hand',cursive",
                     escape(t), escape(b.get("title", _t("Entwurf", "Draft")))))
     return ('<section class="block sketch" data-block="%s"><span class="sketch-badge">'
             '%s</span>%s<div class="kpi-note" style="font-size:12px">'
@@ -1338,7 +1338,7 @@ def slop_checks(blocks, warnings):
     # (kpi-context check lives in render_kpi - single source, no double warnings)
 
 
-def build(project_dir: str, sketch_file: str | None = None) -> None:
+def build(project_dir: str, sketch_file: str | None = None) -> str:
     manifest, blocks = load_project(project_dir)
     set_locale(manifest.get("locale", "en"))
     theme = THEMES.get(manifest.get("theme", "light"), THEMES["light"])
